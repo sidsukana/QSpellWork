@@ -490,6 +490,13 @@
         { "key": "SPELL_ATTR_EX7_CAN_PROC_FROM_SUPPRESSED_TARGET_PROCS", "value": "0x40000000"},
         { "key": "SPELL_ATTR_EX7_ALWAYS_CAST_LOG", "value": "0x80000000"}
     ],
+    "AttributesServerside":
+    [
+        { "key": "SPELL_ATTR_SS_PREVENT_INVIS", "value": "0x00000001"},
+        { "key": "SPELL_ATTR_SS_AOE_CAP", "value": "0x00000002"},
+        { "key": "SPELL_ATTR_SS_IGNORE_EVADE", "value": "0x00000004"},
+        { "key": "SPELL_ATTR_SS_FACING_BACK", "value": "0x00000008"}
+    ],
     "Target":
     [
         { "key": "TARGET_NONE", "value": 0},

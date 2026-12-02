@@ -45,6 +45,14 @@ namespace AreaTable
     const entry* getRecord(quint32 id, bool realId = false);
 }
 
+namespace ItemTemplate
+{
+    struct entry
+    {
+        uint32_t entry;
+        QString name;
+    };
+}
 
 namespace SkillLine
 {
@@ -371,8 +379,11 @@ namespace Spell
 
             const entry* getInfo() const { Q_ASSERT(m_info); return m_info; }
 
+            quint64    effectItemType[MAX_EFFECT_INDEX];                // 107-109
             float      effectBonusMultiplier[3];                        // 216-218
             float      effectBonusMultiplierAP[3];                      // 219-222
+            quint32    attributesServerside;
+            qint32     effectMiscValueServerside[MAX_EFFECT_INDEX];
 
         public slots:
 
@@ -596,6 +607,54 @@ namespace Spell
             Q_PROPERTY(QString NameWithRank READ NameWithRank)
             Q_PROPERTY(quint8 ServerSide READ getServerSide WRITE setServerSide)
     };
+}
+
+namespace SpellScriptTarget
+{
+    struct entry
+    {
+        uint32_t entry;
+        uint8_t type;
+        uint16_t targetEntry;
+        uint16_t inverseEffectMask;
+
+        bool CanNotHitWithSpellEffect(uint32_t effect) const { return (inverseEffectMask & (1 << effect)) != 0; }
+    };
+}
+
+namespace SummonProperties
+{
+    struct entry
+    {
+        uint32_t Id;
+        uint32_t Group;
+        uint32_t FactionId;
+        uint32_t Title;
+        uint32_t Slot;
+        uint32_t Flags;
+    };
+
+    DBCFile& getDbc();
+    quint32 getRecordCount();
+    const entry* getRecord(quint32 id, bool realId = false);
+}
+
+namespace TotemCategory
+{
+    struct entry
+    {
+        quint32     id;
+        quint32     nameOffset;
+        quint32     nameLocalizedOffset[15];
+        quint32     categoryType;
+        quint32     categoryMask;
+
+        const QString name() const;
+    };
+
+    DBCFile& getDbc();
+    quint32 getRecordCount();
+    const entry* getRecord(quint32 id, bool realId = false);
 }
 
 #if defined( __GNUC__ )

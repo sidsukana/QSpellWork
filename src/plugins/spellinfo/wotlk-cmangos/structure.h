@@ -430,6 +430,8 @@ namespace Spell
             const entry* getInfo() const { Q_ASSERT(m_info); return m_info; }
 
             float      effectBonusMultiplierAP[3];                      // 232-234
+            quint32    attributesServerside;                            // 237
+            qint32     effectMiscValueServerside[MAX_EFFECT_INDEX];     // 238-239
 
         public slots:
 

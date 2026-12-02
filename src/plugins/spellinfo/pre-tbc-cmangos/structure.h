@@ -340,6 +340,8 @@ namespace Spell
 
             float      effectBonusMultiplier[3];                        // 173-175
             float      effectBonusMultiplierAP[3];                      // 176-178
+            quint32    attributesServerside;
+            qint32     effectMiscValueServerside[MAX_EFFECT_INDEX];
 
         public slots:
 

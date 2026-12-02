@@ -124,6 +124,12 @@ function toggleRegExp(event) {
 <li>{{value}} - {{name}}</li>
 {{/attrEx6Names}}
 </ul></details></li>{{/attrEx6}}
+{{#attrServerside}}<li><details open><summary>AttributesServerside: {{attrServerside}}</summary>
+<ul>
+{{#attrServersideNames}}
+<li>{{value}} - {{name}}</li>
+{{/attrServersideNames}}
+</ul></details></li>{{/attrServerside}}
 </ul>
 </div>
 </div>
@@ -243,6 +249,8 @@ function toggleRegExp(event) {
 {{/procFlags}}
 {{#maxAffectedTargets}}<li>MaxAffectedTargets: {{maxAffectedTargets}}</li>{{/maxAffectedTargets}}
 {{#areaId}}<li>Area: {{areaId}}</li>{{/areaId}}
+{{#totem}}{{#hasTotem}}<li>Totem ({{totemIndex}}): TotemId: {{totemId}} Category: {{totemCategory}} {{#totemCategoryName}}({{totemCategoryName}}){{/totemCategoryName}} </li>{{/hasTotem}}{{/totem}}
+{{#reagent}}{{#hasReagent}}<li>Reagent ({{reagentIndex}}): {{reagentId}} Count: {{reagentCount}} {{#reagentName}}({{reagentName}}){{/reagentName}} </li>{{/hasReagent}}{{/reagent}}
 </ul>
 </div>
 </div>
@@ -269,6 +277,17 @@ function toggleRegExp(event) {
 {{^auraId}}
 {{#miscValueA}}<li>EffectMiscValueA: {{miscValueA}}</li>{{/miscValueA}}
 {{#miscValueB}}<li>EffectMiscValueB: {{miscValueB}}</li>{{/miscValueB}}
+{{#hasSummonProps}}<li>Group: {{summonPropertiesGroup}} ({{summonPropertiesGroupNames}}) FactionId: {{summonPropertiesFaction}} Title: {{summonPropertiesTitle}} ({{summonPropertiesTitleNames}}) Slot: {{summonPropertiesSlot}} ({{summonPropertiesSlotNames}})</li>{{/hasSummonProps}}
+{{#summonPropertiesFlags}}<li><details open><summary>SummonPropFlags: {{summonPropertiesFlags}}</summary>
+<ul>
+{{#summonPropertiesFlagNames}}
+<li>{{value}} - {{name}}</li>
+{{/summonPropertiesFlagNames}}
+</ul></details></li>{{/summonPropertiesFlags}}
+{{#miscValueC}}
+<li>
+EffectMiscServerside: {{miscValueC}}{{#miscValueCName}} ({{miscValueCName}}){{/miscValueCName}}
+</li>{{/miscValueC}}
 {{#amplitude}}<li>EffectAmplitude: {{amplitude}}</li>{{/amplitude}}
 {{/auraId}}
 {{#radiusId}}<li>Radius: {{radiusId}} ({{radiusValue}})</li>{{/radiusId}}
@@ -295,7 +314,8 @@ function toggleRegExp(event) {
 {{/triggerId}}
 {{#chainTarget}}<li>EffectChainTarget: {{chainTarget}}</li>{{/chainTarget}}
 {{#mechanicId}}<li>EffectMechanic: {{mechanicId}} ({{mechanicName}})</li>{{/mechanicId}}
-{{#itemType}}<li>EffectItemType: {{itemType}}</li>{{/itemType}}
+{{#itemType}}<li>EffectItemType: {{itemType}}{{#itemName}} ({{itemName}}){{/itemName}}</li>{{/itemType}}
+{{#classMask}}<li>ClassMask: {{classMask}}</li>{{/classMask}}
 {{#affectInfo}}
 <ul>
 {{#hasSkill}}
@@ -306,6 +326,10 @@ function toggleRegExp(event) {
 {{/hasSkill}}
 </ul>
 {{/affectInfo}}
+{{#hasScriptTargets}}Script Targets:<br/>{{/hasScriptTargets}}
+{{#scriptTargets}}
+{{#scriptTargetEntry}}<li>{{scriptTargetEntry}} ({{scriptTargetTypeName}})</li>{{/scriptTargetEntry}}
+{{/scriptTargets}}
 {{/id}}
 {{^id}}
 <li>NO EFFECT {{index}}</li>

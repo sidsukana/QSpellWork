@@ -434,6 +434,13 @@
         { "key": "SPELL_ATTR_EX6_UNK30", "value": "0x40000000"},
         { "key": "SPELL_ATTR_EX6_UNK31", "value": "0x80000000"}
     ],
+    "AttributesServerside":
+    [
+        { "key": "SPELL_ATTR_SS_PREVENT_INVIS", "value": "0x00000001"},
+        { "key": "SPELL_ATTR_SS_AOE_CAP", "value": "0x00000002"},
+        { "key": "SPELL_ATTR_SS_IGNORE_EVADE", "value": "0x00000004"},
+        { "key": "SPELL_ATTR_SS_FACING_BACK", "value": "0x00000008"}
+    ],
     "Target":
     [
         { "key": "TARGET_NONE", "value": 0},
@@ -1223,5 +1230,56 @@
         { "key": "Successful main-hand weapon swing", "value": "0x00400000"},
         { "key": "Successful off-hand weapon swing", "value": "0x00800000"},
         { "key": "On death", "value": "0x01000000"}
+    ],
+    "SummonPropertiesBasePointsSpecifier":
+    [
+        { "key": "HEALTH", "value": 1},
+        { "key": "NUM_UNITS_MIN_ONE", "value": 2},
+        { "key": "SEAT_NUMBER", "value": 3},
+        { "key": "RIDE_SPELL", "value": 4},
+        { "key": "CREATURE_LEVEL", "value": 5},
+        { "key": "MAX_SUMMONS", "value": 6},
+        { "key": "NUM_UNITS_FAIL_BELOW_ONE", "value": 7}
+    ],
+    "SummonPropGroup":
+    [
+    	{ "key": "WILD", "value": 0},
+        { "key": "FRIENDLY", "value": 1},
+        { "key": "PETS", "value": 2},
+        { "key": "CONTROLLABLE", "value": 3}
+    ],
+    "SummonPropSlot":
+    [
+    	{ "key": "NONE", "value": 0},
+        { "key": "TOTEM_1", "value": 1},
+        { "key": "TOTEM_2", "value": 2},
+        { "key": "TOTEM_3", "value": 3},
+        { "key": "TOTEM_4", "value": 4},
+        { "key": "CRITTER", "value": 5},
+        { "key": "ANY_AVAILABLE_TOTEM", "value": -1}
+    ],
+    "SummonPropFlags":
+    [
+        { "key": "ATTACK_SUMMONER", "value": "0x0001"},
+        { "key": "HELP_WHEN_SUMMONED_IN_COMBAT", "value": "0x0002"},
+        { "key": "USE_LEVEL_OFFSET", "value": "0x0004"}
+    ],
+    "SummonTitleUnitName":
+    [
+    	{ "key": "NONE", "value": 0},
+        { "key": "PET", "value": 1},
+        { "key": "GUARDIAN", "value": 2},
+        { "key": "MINION", "value": 3},
+        { "key": "TOTEM", "value": 4},
+        { "key": "COMPANION", "value": 5}
+    ],
+    "ScriptTargetType":
+    [
+    	{ "key": "GAMEOBJECT", "value": 0},
+        { "key": "CREATURE", "value": 1},
+        { "key": "CREATURE_DEAD", "value": 2},
+        { "key": "CREATURE_GUID", "value": 3},
+        { "key": "GAMEOBJECT_GUID", "value": 4},
+        { "key": "STRING_ID", "value": 5}
     ]
 }
