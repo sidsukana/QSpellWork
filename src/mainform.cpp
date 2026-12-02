@@ -131,51 +131,52 @@ MainForm::~MainForm()
 
 void MainForm::slotSettings()
 {
-    QSharedPointer<SettingsForm> settingsForm = QSharedPointer<SettingsForm>(new SettingsForm(this));
+    SettingsForm settingsForm(this);
 
-    connect(settingsForm->buttonConnect, &QPushButton::clicked, [=](){
+    connect(settingsForm.buttonConnect, &QPushButton::clicked, [=, &settingsForm](){
         if (QSW::database().isOpen())
         {
             QSW::database().close();
-            settingsForm->buttonConnect->setText("Connect");
+            settingsForm.buttonConnect->setText("Connect");
         }
         else
         {
-            QSW::database().setHostName(settingsForm->hostname->text());
-            QSW::database().setPort(settingsForm->port->text().toUInt());
-            QSW::database().setUserName(settingsForm->username->text());
-            QSW::database().setPassword(settingsForm->password->text());
-            QSW::database().setDatabaseName(settingsForm->database->text());
+            QSW::database().setHostName(settingsForm.hostname->text());
+            QSW::database().setPort(settingsForm.port->text().toUInt());
+            QSW::database().setUserName(settingsForm.username->text());
+            QSW::database().setPassword(settingsForm.password->text());
+            QSW::database().setDatabaseName(settingsForm.database->text());
 
             if (QSW::database().open())
             {
-                settingsForm->buttonConnect->setText("Disconnect");
+                settingsForm.buttonConnect->setText("Disconnect");
             }
             else
             {
+                QMessageBox::critical(static_cast<QWidget*>(this), "Database Error", QSW::database().lastError().text(), QMessageBox::StandardButton::Ok, QMessageBox::StandardButton::NoButton);
                 qDebug() << QSW::database().lastError().text();
             }
         }
     });
 
     // Database
-    settingsForm->buttonConnect->setText(QSW::database().isOpen() ? "Disconnect" : "Connect");
-    settingsForm->hostname->setText(QSW::database().hostName());
-    settingsForm->port->setText(QString::number(QSW::database().port()));
-    settingsForm->username->setText(QSW::database().userName());
-    settingsForm->password->setText(QSW::database().password());
-    settingsForm->database->setText(QSW::database().databaseName());
+    settingsForm.buttonConnect->setText(QSW::database().isOpen() ? "Disconnect" : "Connect");
+    settingsForm.hostname->setText(QSW::database().hostName());
+    settingsForm.port->setText(QString::number(QSW::database().port()));
+    settingsForm.username->setText(QSW::database().userName());
+    settingsForm.password->setText(QSW::database().password());
+    settingsForm.database->setText(QSW::database().databaseName());
 
-    if (settingsForm->exec() == QDialog::Accepted) {
+    if (settingsForm.exec() == QDialog::Accepted) {
         MPQ::mpqDir() = "";
         MPQ::localeDir() = "";
         DBC::dbcDir() = "";
-        if (!settingsForm->mpqDir->text().isEmpty()) {
-            MPQ::mpqDir() = QDir::fromNativeSeparators(QDir::cleanPath(settingsForm->mpqDir->text())) + "/";
-            MPQ::localeDir() = settingsForm->mpqLocale->itemText(settingsForm->mpqLocale->currentIndex());
+        if (!settingsForm.mpqDir->text().isEmpty()) {
+            MPQ::mpqDir() = QDir::fromNativeSeparators(QDir::cleanPath(settingsForm.mpqDir->text())) + "/";
+            MPQ::localeDir() = settingsForm.mpqLocale->itemText(settingsForm.mpqLocale->currentIndex());
         }
-        if (!settingsForm->dbcDir->text().isEmpty()) {
-            DBC::dbcDir() = QDir::fromNativeSeparators(QDir::cleanPath(settingsForm->dbcDir->text())) + "/";
+        if (!settingsForm.dbcDir->text().isEmpty()) {
+            DBC::dbcDir() = QDir::fromNativeSeparators(QDir::cleanPath(settingsForm.dbcDir->text())) + "/";
         }
     }
 
