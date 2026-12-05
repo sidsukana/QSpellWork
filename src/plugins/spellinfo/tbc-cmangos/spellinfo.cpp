@@ -11,6 +11,7 @@ Indexes m_metaSpellIndexes;
 Indexes m_internalSpells;
 QStringList m_modifiedStrings;
 std::unordered_multimap<uint32_t, SpellScriptTarget::entry> m_spellScriptTargets;
+std::unordered_multimap<uint32_t, SpellTargetPosition::entry> m_spellTargetPositions;
 std::unordered_map<uint32_t, ItemTemplate::entry> m_itemTemplates;
 
 bool SpellInfo::init()
@@ -69,13 +70,24 @@ bool SpellInfo::init()
     return true;
 }
 
+QString SpellInfo::getSpellQuery()
+{
+    return QString("SELECT Id, Category, CastUI, Dispel, Mechanic, Attributes, AttributesEx, AttributesEx2, AttributesEx3, AttributesEx4, AttributesEx5, AttributesEx6, Stances, StancesNot, Targets, TargetCreatureType, RequiresSpellFocus, FacingCasterFlags, CasterAuraState, TargetAuraState, CasterAuraStateNot, TargetAuraStateNot, CastingTimeIndex, RecoveryTime, CategoryRecoveryTime, InterruptFlags, AuraInterruptFlags, ChannelInterruptFlags, ProcFlags, ProcChance, ProcCharges, MaxLevel, BaseLevel, SpellLevel, DurationIndex, PowerType, ManaCost, ManaCostPerlevel, ManaPerSecond, ManaPerSecondPerLevel, RangeIndex, Speed, ModalNextSpell, StackAmount, Totem1, Totem2, Reagent1, Reagent2, Reagent3, Reagent4, Reagent5, Reagent6, Reagent7, Reagent8, ReagentCount1, ReagentCount2, ReagentCount3, ReagentCount4, ReagentCount5, ReagentCount6, ReagentCount7, ReagentCount8, EquippedItemClass, EquippedItemSubClassMask, EquippedItemInventoryTypeMask, Effect1, Effect2, Effect3, EffectDieSides1, EffectDieSides2, EffectDieSides3, EffectBaseDice1, EffectBaseDice2, EffectBaseDice3, EffectDicePerLevel1, EffectDicePerLevel2, EffectDicePerLevel3, EffectRealPointsPerLevel1, EffectRealPointsPerLevel2, EffectRealPointsPerLevel3, EffectBasePoints1, EffectBasePoints2, EffectBasePoints3, EffectMechanic1, EffectMechanic2, EffectMechanic3, EffectImplicitTargetA1, EffectImplicitTargetA2, EffectImplicitTargetA3, EffectImplicitTargetB1, EffectImplicitTargetB2, EffectImplicitTargetB3, EffectRadiusIndex1, EffectRadiusIndex2, EffectRadiusIndex3, EffectApplyAuraName1, EffectApplyAuraName2, EffectApplyAuraName3, EffectAmplitude1, EffectAmplitude2, EffectAmplitude3, EffectMultipleValue1, EffectMultipleValue2, EffectMultipleValue3, EffectChainTarget1, EffectChainTarget2, EffectChainTarget3, EffectItemType1, EffectItemType2, EffectItemType3, EffectMiscValue1, EffectMiscValue2, EffectMiscValue3, EffectMiscValueB1, EffectMiscValueB2, EffectMiscValueB3, EffectTriggerSpell1, EffectTriggerSpell2, EffectTriggerSpell3, EffectPointsPerComboPoint1, EffectPointsPerComboPoint2, EffectPointsPerComboPoint3, SpellVisual, SpellIconID, ActiveIconID, SpellPriority, SpellName, SpellName2, SpellName3, SpellName4, SpellName5, SpellName6, SpellName7, SpellName8, SpellName9, SpellName10, SpellName11, SpellName12, SpellName13, SpellName14, SpellName15, SpellName16, Rank1, Rank2, Rank3, Rank4, Rank5, Rank6, Rank7, Rank8, Rank9, Rank10, Rank11, Rank12, Rank13, Rank14, Rank15, Rank16, ManaCostPercentage, StartRecoveryCategory, StartRecoveryTime, MaxTargetLevel, SpellFamilyName, SpellFamilyFlags, MaxAffectedTargets, DmgClass, PreventionType, StanceBarOrder, DmgMultiplier1, DmgMultiplier2, DmgMultiplier3, MinFactionId, MinReputation, RequiredAuraVision, TotemCategory1, TotemCategory2, AreaId, SchoolMask, EffectBonusCoefficient1, EffectBonusCoefficient2, EffectBonusCoefficient3, EffectBonusCoefficientFromAP1, EffectBonusCoefficientFromAP2, EffectBonusCoefficientFromAP3, IsServerSide, AttributesServerside, EffectMiscServerside1, EffectMiscServerside2, EffectMiscServerside3 FROM spell_template");
+}
+
+QString SpellInfo::getSpellQueryForSpell(uint32_t spellId)
+{
+    return getSpellQuery() + " WHERE Id=" + QString::number(spellId);
+}
+
 QStringList SpellInfo::getModifiedSqlDataQueries()
 {
     return QStringList
     {
-        QStringLiteral("SELECT Id, Category, CastUI, Dispel, Mechanic, Attributes, AttributesEx, AttributesEx2, AttributesEx3, AttributesEx4, AttributesEx5, AttributesEx6, Stances, StancesNot, Targets, TargetCreatureType, RequiresSpellFocus, FacingCasterFlags, CasterAuraState, TargetAuraState, CasterAuraStateNot, TargetAuraStateNot, CastingTimeIndex, RecoveryTime, CategoryRecoveryTime, InterruptFlags, AuraInterruptFlags, ChannelInterruptFlags, ProcFlags, ProcChance, ProcCharges, MaxLevel, BaseLevel, SpellLevel, DurationIndex, PowerType, ManaCost, ManaCostPerlevel, ManaPerSecond, ManaPerSecondPerLevel, RangeIndex, Speed, ModalNextSpell, StackAmount, Totem1, Totem2, Reagent1, Reagent2, Reagent3, Reagent4, Reagent5, Reagent6, Reagent7, Reagent8, ReagentCount1, ReagentCount2, ReagentCount3, ReagentCount4, ReagentCount5, ReagentCount6, ReagentCount7, ReagentCount8, EquippedItemClass, EquippedItemSubClassMask, EquippedItemInventoryTypeMask, Effect1, Effect2, Effect3, EffectDieSides1, EffectDieSides2, EffectDieSides3, EffectBaseDice1, EffectBaseDice2, EffectBaseDice3, EffectDicePerLevel1, EffectDicePerLevel2, EffectDicePerLevel3, EffectRealPointsPerLevel1, EffectRealPointsPerLevel2, EffectRealPointsPerLevel3, EffectBasePoints1, EffectBasePoints2, EffectBasePoints3, EffectMechanic1, EffectMechanic2, EffectMechanic3, EffectImplicitTargetA1, EffectImplicitTargetA2, EffectImplicitTargetA3, EffectImplicitTargetB1, EffectImplicitTargetB2, EffectImplicitTargetB3, EffectRadiusIndex1, EffectRadiusIndex2, EffectRadiusIndex3, EffectApplyAuraName1, EffectApplyAuraName2, EffectApplyAuraName3, EffectAmplitude1, EffectAmplitude2, EffectAmplitude3, EffectMultipleValue1, EffectMultipleValue2, EffectMultipleValue3, EffectChainTarget1, EffectChainTarget2, EffectChainTarget3, EffectItemType1, EffectItemType2, EffectItemType3, EffectMiscValue1, EffectMiscValue2, EffectMiscValue3, EffectMiscValueB1, EffectMiscValueB2, EffectMiscValueB3, EffectTriggerSpell1, EffectTriggerSpell2, EffectTriggerSpell3, EffectPointsPerComboPoint1, EffectPointsPerComboPoint2, EffectPointsPerComboPoint3, SpellVisual, SpellIconID, ActiveIconID, SpellPriority, SpellName, SpellName2, SpellName3, SpellName4, SpellName5, SpellName6, SpellName7, SpellName8, SpellName9, SpellName10, SpellName11, SpellName12, SpellName13, SpellName14, SpellName15, SpellName16, Rank1, Rank2, Rank3, Rank4, Rank5, Rank6, Rank7, Rank8, Rank9, Rank10, Rank11, Rank12, Rank13, Rank14, Rank15, Rank16, ManaCostPercentage, StartRecoveryCategory, StartRecoveryTime, MaxTargetLevel, SpellFamilyName, SpellFamilyFlags, MaxAffectedTargets, DmgClass, PreventionType, StanceBarOrder, DmgMultiplier1, DmgMultiplier2, DmgMultiplier3, MinFactionId, MinReputation, RequiredAuraVision, TotemCategory1, TotemCategory2, AreaId, SchoolMask, EffectBonusCoefficient1, EffectBonusCoefficient2, EffectBonusCoefficient3, EffectBonusCoefficientFromAP1, EffectBonusCoefficientFromAP2, EffectBonusCoefficientFromAP3, IsServerSide, AttributesServerside, EffectMiscServerside1, EffectMiscServerside2, EffectMiscServerside3 FROM spell_template ORDER BY 1"),
+        QString((getSpellQuery() + " ORDER BY 1")),
         QStringLiteral("SELECT entry, type, targetEntry, inverseEffectMask FROM spell_script_target"),
-        QStringLiteral("SELECT entry, name FROM item_template")
+        QStringLiteral("SELECT entry, name FROM item_template"),
+        QStringLiteral("SELECT id, target_map, target_position_x, target_position_y, target_position_z, target_orientation FROM spell_target_position"),
     };
 }
 
@@ -87,151 +99,7 @@ void SpellInfo::setModifiedSqlDataResult(quint8 queryIndex, QSqlQuery& query)
         while (query.next())
         {
             emit progressStep(query.at());
-            Spell::entry* spell = new Spell::entry();
-            Spell::meta* metaSpell = nullptr;
-            quint32 id = query.value(0).toUInt();
-            if (const Spell::entry* existSpell = Spell::getMetaRecord(id, true))
-            {
-                spell = const_cast<Spell::entry*>(existSpell);
-                qint32 index = m_metaSpellIndexes.indexOf(id);
-                metaSpell = qobject_cast<Spell::meta*>(m_metaSpells.at(index));
-            }
-            else
-            {
-                // add new index for meta spell
-                m_metaSpellIndexes.append(id);
-                m_internalSpells.append(id);
-                metaSpell = new Spell::meta(spell);
-                m_metaSpells.append(metaSpell);
-
-                QString str = query.value(126).toString();
-                qint32 index = m_modifiedStrings.indexOf(str);
-                spell->nameOffset = index != -1 ? index : m_modifiedStrings.size();
-                m_modifiedStrings.append(str);
-
-                if (!m_names.contains(str))
-                    m_names.append(str);
-
-                str = query.value(142).toString();
-                index = m_modifiedStrings.indexOf(str);
-                spell->rankOffset = m_modifiedStrings.size();
-                m_modifiedStrings.append(str);
-
-                // Unused members
-                spell->descriptionOffset = 0;
-                spell->toolTipOffset = 0;
-            }
-
-            spell->id = id;
-            spell->category = query.value(1).toUInt();
-            spell->castUI = query.value(2).toUInt();
-            spell->dispel = query.value(3).toUInt();
-            spell->mechanic = query.value(4).toUInt();
-            spell->attributes = query.value(5).toUInt();
-            spell->attributesEx1 = query.value(6).toUInt();
-            spell->attributesEx2 = query.value(7).toUInt();
-            spell->attributesEx3 = query.value(8).toUInt();
-            spell->attributesEx4 = query.value(9).toUInt();
-            spell->attributesEx5 = query.value(10).toUInt();
-            spell->attributesEx6 = query.value(11).toUInt();
-            spell->stances = query.value(12).toUInt();
-            spell->stancesNot = query.value(13).toUInt();
-            spell->targets = query.value(14).toUInt();
-            spell->targetCreatureType = query.value(15).toUInt();
-            spell->requiresSpellFocus = query.value(16).toUInt();
-            spell->facingCasterFlags = query.value(17).toUInt();
-            spell->casterAuraState = query.value(18).toUInt();
-            spell->targetAuraState = query.value(19).toUInt();
-            spell->casterAuraStateNot = query.value(20).toUInt();
-            spell->targetAuraStateNot = query.value(21).toUInt();
-            spell->castingTimeIndex = query.value(22).toUInt();
-            spell->recoveryTime = query.value(23).toUInt();
-            spell->categoryRecoveryTime = query.value(24).toUInt();
-            spell->interruptFlags = query.value(25).toUInt();
-            spell->auraInterruptFlags = query.value(26).toUInt();
-            spell->channelInterruptFlags = query.value(27).toUInt();
-            spell->procFlags = query.value(28).toUInt();
-            spell->procChance = query.value(29).toUInt();
-            spell->procCharges = query.value(30).toUInt();
-            spell->maxLevel = query.value(31).toUInt();
-            spell->baseLevel = query.value(32).toUInt();
-            spell->spellLevel = query.value(33).toUInt();
-            spell->durationIndex = query.value(34).toUInt();
-            spell->powerType = query.value(35).toInt();
-            spell->manaCost = query.value(36).toUInt();
-            spell->manaCostPerlevel = query.value(37).toUInt();
-            spell->manaPerSecond = query.value(38).toUInt();
-            spell->manaPerSecondPerLevel = query.value(39).toUInt();
-            spell->rangeIndex = query.value(40).toUInt();
-            spell->speed = query.value(41).toFloat();
-            spell->modalNextSpell = query.value(42).toUInt();
-            spell->stackAmount = query.value(43).toFloat();
-
-            for (quint8 i = 0; i < MAX_SPELL_TOTEMS; ++i)
-            {
-                spell->totem[i] = query.value(44 + i).toUInt();
-                spell->totemCategory[i] = query.value(174 + i).toUInt();
-            }
-
-            for (quint8 i = 0; i < MAX_SPELL_REAGENTS; ++i)
-            {
-                spell->reagent[i] = query.value(46 + i).toInt();
-                spell->reagentCount[i] = query.value(54 + i).toUInt();
-            }
-
-            spell->equippedItemClass = query.value(62).toInt();
-            spell->equippedItemSubClassMask = query.value(63).toInt();
-            spell->equippedItemInventoryTypeMask = query.value(64).toInt();
-
-            for (quint8 i = 0; i < MAX_EFFECT_INDEX; ++i)
-            {
-                spell->effect[i] = query.value(65 + i).toUInt();
-                spell->effectDieSides[i] = query.value(68 + i).toUInt();
-                spell->effectBaseDice[i] = query.value(71 + i).toUInt();
-                spell->effectDicePerLevel[i] = query.value(74 + i).toFloat();
-                spell->effectRealPointsPerLevel[i] = query.value(77 + i).toFloat();
-                spell->effectBasePoints[i] = query.value(80 + i).toInt();
-                spell->effectMechanic[i] = query.value(83 + i).toUInt();
-                spell->effectImplicitTargetA[i] = query.value(86 + i).toUInt();
-                spell->effectImplicitTargetB[i] = query.value(89 + i).toUInt();
-                spell->effectRadiusIndex[i] = query.value(92 + i).toUInt();
-                spell->effectApplyAuraName[i] = query.value(95 + i).toUInt();
-                spell->effectAmplitude[i] = query.value(98 + i).toUInt();
-                spell->effectMultipleValue[i] = query.value(101 + i).toFloat();
-                spell->effectChainTarget[i] = query.value(104 + i).toUInt();
-                metaSpell->effectItemType[i] = query.value(107 + i).toLongLong();
-                spell->effectMiscValueA[i] = query.value(110 + i).toInt();
-                spell->effectMiscValueB[i] = query.value(113 + i).toInt();
-                spell->effectTriggerSpell[i] = query.value(116 + i).toUInt();
-                spell->effectPointsPerComboPoint[i] = query.value(119 + i).toFloat();
-                spell->damageMultiplier[i] = query.value(168 + i).toFloat();
-                metaSpell->effectBonusMultiplier[i] = query.value(178 + i).toFloat();
-                metaSpell->effectBonusMultiplierAP[i] = query.value(181 + i).toFloat();
-                metaSpell->effectMiscValueServerside[i] = query.value(186 + i).toFloat();
-            }
-
-            spell->spellVisual = query.value(122).toUInt();
-            spell->spellIconId = query.value(123).toUInt();
-            spell->activeIconId = query.value(124).toUInt();
-            spell->spellPriority = query.value(125).toUInt();
-            spell->manaCostPercentage = query.value(158).toUInt();
-            spell->startRecoveryCategory = query.value(159).toUInt();
-            spell->startRecoveryTime = query.value(160).toUInt();
-            spell->maxTargetLevel = query.value(161).toUInt();
-            spell->spellFamilyName = query.value(162).toUInt();
-            spell->spellFamilyFlags = query.value(163).toLongLong();
-            spell->maxAffectedTargets = query.value(164).toUInt();
-            spell->damageClass = query.value(165).toUInt();
-            spell->preventionType = query.value(166).toUInt();
-            spell->stanceBarOrder = query.value(167).toInt();
-            spell->minFactionId = query.value(171).toUInt();
-            spell->minReputation = query.value(172).toUInt();
-            spell->requiredAuraVision = query.value(173).toUInt();
-            spell->areaId = query.value(176).toUInt();
-            spell->schoolMask = query.value(177).toUInt();
-
-            metaSpell->setProperty("ServerSide", query.value(184));
-            metaSpell->attributesServerside = query.value(185).toUInt();
+            loadSpellFromQuery(query);
         }
         emit progressHide();
     }
@@ -257,6 +125,170 @@ void SpellInfo::setModifiedSqlDataResult(quint8 queryIndex, QSqlQuery& query)
             m_itemTemplates.emplace(item.entry, item);
         }
     }
+    else if (queryIndex == 3) // spell_target_position
+    {
+        while (query.next())
+        {
+            SpellTargetPosition::entry position;
+            position.id = query.value(0).toUInt();
+            position.map = query.value(1).toUInt();
+            position.x = query.value(2).toFloat();
+            position.y = query.value(3).toFloat();
+            position.z = query.value(4).toFloat();
+            position.ori = query.value(5).toFloat();
+            m_spellTargetPositions.emplace(position.id, position);
+        }
+    }
+}
+
+void SpellInfo::loadSpellFromQuery(QSqlQuery& query)
+{
+    Spell::entry* spell = nullptr;
+    Spell::meta* metaSpell = nullptr;
+    quint32 id = query.value(0).toUInt();
+    if (const Spell::entry* existSpell = Spell::getMetaRecord(id, true))
+    {
+        spell = const_cast<Spell::entry*>(existSpell);
+        qint32 index = m_metaSpellIndexes.indexOf(id);
+        metaSpell = qobject_cast<Spell::meta*>(m_metaSpells.at(index));
+    }
+    else
+    {
+        spell = new Spell::entry();
+        // add new index for meta spell
+        m_metaSpellIndexes.append(id);
+        m_internalSpells.append(id);
+        metaSpell = new Spell::meta(spell);
+        m_metaSpells.append(metaSpell);
+
+        QString str = query.value(126).toString();
+        qint32 index = m_modifiedStrings.indexOf(str);
+        spell->nameOffset = index != -1 ? index : m_modifiedStrings.size();
+        m_modifiedStrings.append(str);
+
+        if (!m_names.contains(str))
+            m_names.append(str);
+
+        str = query.value(142).toString();
+        index = m_modifiedStrings.indexOf(str);
+        spell->rankOffset = m_modifiedStrings.size();
+        m_modifiedStrings.append(str);
+
+        // Unused members
+        spell->descriptionOffset = 0;
+        spell->toolTipOffset = 0;
+    }
+
+    spell->id = id;
+    spell->category = query.value(1).toUInt();
+    spell->castUI = query.value(2).toUInt();
+    spell->dispel = query.value(3).toUInt();
+    spell->mechanic = query.value(4).toUInt();
+    spell->attributes = query.value(5).toUInt();
+    spell->attributesEx1 = query.value(6).toUInt();
+    spell->attributesEx2 = query.value(7).toUInt();
+    spell->attributesEx3 = query.value(8).toUInt();
+    spell->attributesEx4 = query.value(9).toUInt();
+    spell->attributesEx5 = query.value(10).toUInt();
+    spell->attributesEx6 = query.value(11).toUInt();
+    spell->stances = query.value(12).toUInt();
+    spell->stancesNot = query.value(13).toUInt();
+    spell->targets = query.value(14).toUInt();
+    spell->targetCreatureType = query.value(15).toUInt();
+    spell->requiresSpellFocus = query.value(16).toUInt();
+    spell->facingCasterFlags = query.value(17).toUInt();
+    spell->casterAuraState = query.value(18).toUInt();
+    spell->targetAuraState = query.value(19).toUInt();
+    spell->casterAuraStateNot = query.value(20).toUInt();
+    spell->targetAuraStateNot = query.value(21).toUInt();
+    spell->castingTimeIndex = query.value(22).toUInt();
+    spell->recoveryTime = query.value(23).toUInt();
+    spell->categoryRecoveryTime = query.value(24).toUInt();
+    spell->interruptFlags = query.value(25).toUInt();
+    spell->auraInterruptFlags = query.value(26).toUInt();
+    spell->channelInterruptFlags = query.value(27).toUInt();
+    spell->procFlags = query.value(28).toUInt();
+    spell->procChance = query.value(29).toUInt();
+    spell->procCharges = query.value(30).toUInt();
+    spell->maxLevel = query.value(31).toUInt();
+    spell->baseLevel = query.value(32).toUInt();
+    spell->spellLevel = query.value(33).toUInt();
+    spell->durationIndex = query.value(34).toUInt();
+    spell->powerType = query.value(35).toInt();
+    spell->manaCost = query.value(36).toUInt();
+    spell->manaCostPerlevel = query.value(37).toUInt();
+    spell->manaPerSecond = query.value(38).toUInt();
+    spell->manaPerSecondPerLevel = query.value(39).toUInt();
+    spell->rangeIndex = query.value(40).toUInt();
+    spell->speed = query.value(41).toFloat();
+    spell->modalNextSpell = query.value(42).toUInt();
+    spell->stackAmount = query.value(43).toFloat();
+
+    for (quint8 i = 0; i < MAX_SPELL_TOTEMS; ++i)
+    {
+        spell->totem[i] = query.value(44 + i).toUInt();
+        spell->totemCategory[i] = query.value(174 + i).toUInt();
+    }
+
+    for (quint8 i = 0; i < MAX_SPELL_REAGENTS; ++i)
+    {
+        spell->reagent[i] = query.value(46 + i).toInt();
+        spell->reagentCount[i] = query.value(54 + i).toUInt();
+    }
+
+    spell->equippedItemClass = query.value(62).toInt();
+    spell->equippedItemSubClassMask = query.value(63).toInt();
+    spell->equippedItemInventoryTypeMask = query.value(64).toInt();
+
+    for (quint8 i = 0; i < MAX_EFFECT_INDEX; ++i)
+    {
+        spell->effect[i] = query.value(65 + i).toUInt();
+        spell->effectDieSides[i] = query.value(68 + i).toUInt();
+        spell->effectBaseDice[i] = query.value(71 + i).toUInt();
+        spell->effectDicePerLevel[i] = query.value(74 + i).toFloat();
+        spell->effectRealPointsPerLevel[i] = query.value(77 + i).toFloat();
+        spell->effectBasePoints[i] = query.value(80 + i).toInt();
+        spell->effectMechanic[i] = query.value(83 + i).toUInt();
+        spell->effectImplicitTargetA[i] = query.value(86 + i).toUInt();
+        spell->effectImplicitTargetB[i] = query.value(89 + i).toUInt();
+        spell->effectRadiusIndex[i] = query.value(92 + i).toUInt();
+        spell->effectApplyAuraName[i] = query.value(95 + i).toUInt();
+        spell->effectAmplitude[i] = query.value(98 + i).toUInt();
+        spell->effectMultipleValue[i] = query.value(101 + i).toFloat();
+        spell->effectChainTarget[i] = query.value(104 + i).toUInt();
+        metaSpell->effectItemType[i] = query.value(107 + i).toLongLong();
+        spell->effectMiscValueA[i] = query.value(110 + i).toInt();
+        spell->effectMiscValueB[i] = query.value(113 + i).toInt();
+        spell->effectTriggerSpell[i] = query.value(116 + i).toUInt();
+        spell->effectPointsPerComboPoint[i] = query.value(119 + i).toFloat();
+        spell->damageMultiplier[i] = query.value(168 + i).toFloat();
+        metaSpell->effectBonusMultiplier[i] = query.value(178 + i).toFloat();
+        metaSpell->effectBonusMultiplierAP[i] = query.value(181 + i).toFloat();
+        metaSpell->effectMiscValueServerside[i] = query.value(186 + i).toFloat();
+    }
+
+    spell->spellVisual = query.value(122).toUInt();
+    spell->spellIconId = query.value(123).toUInt();
+    spell->activeIconId = query.value(124).toUInt();
+    spell->spellPriority = query.value(125).toUInt();
+    spell->manaCostPercentage = query.value(158).toUInt();
+    spell->startRecoveryCategory = query.value(159).toUInt();
+    spell->startRecoveryTime = query.value(160).toUInt();
+    spell->maxTargetLevel = query.value(161).toUInt();
+    spell->spellFamilyName = query.value(162).toUInt();
+    spell->spellFamilyFlags = query.value(163).toLongLong();
+    spell->maxAffectedTargets = query.value(164).toUInt();
+    spell->damageClass = query.value(165).toUInt();
+    spell->preventionType = query.value(166).toUInt();
+    spell->stanceBarOrder = query.value(167).toInt();
+    spell->minFactionId = query.value(171).toUInt();
+    spell->minReputation = query.value(172).toUInt();
+    spell->requiredAuraVision = query.value(173).toUInt();
+    spell->areaId = query.value(176).toUInt();
+    spell->schoolMask = query.value(177).toUInt();
+
+    metaSpell->setProperty("ServerSide", query.value(184));
+    metaSpell->attributesServerside = query.value(185).toUInt();
 }
 
 void SpellInfo::setEnums(EnumHash enums)
@@ -1407,6 +1439,7 @@ QVariantHash SpellInfo::getValues(quint32 id) const
         }
 
         bool scriptTarget = false;
+        bool databasePosition = false;
         switch (spellInfo->effectImplicitTargetA[eff])
         {
             case 7:
@@ -1418,6 +1451,9 @@ QVariantHash SpellInfo::getValues(quint32 id) const
             case 52:
             case 60:
                 scriptTarget = true;
+                break;
+            case 17:
+                databasePosition = true;
                 break;
         }
 
@@ -1432,6 +1468,9 @@ QVariantHash SpellInfo::getValues(quint32 id) const
             case 52:
             case 60:
                 scriptTarget = true;
+                break;
+            case 17:
+                databasePosition = true;
                 break;
         }
 
@@ -1455,6 +1494,16 @@ QVariantHash SpellInfo::getValues(quint32 id) const
             if (found)
                 effectValues["hasScriptTargets"] = true;
             effectValues["scriptTargets"] = scriptTargetList;
+        }
+
+        if (databasePosition)
+        {
+            auto positionItr = m_spellTargetPositions.find(spellInfo->id);
+            if (positionItr != m_spellTargetPositions.end())
+            {
+                SpellTargetPosition::entry& databasePosition = positionItr->second;
+                effectValues["databasePosition"] = QString("MapId: %0 X: %1 Y: %2 Z: %3 O: %4").arg(databasePosition.map).arg(databasePosition.x).arg(databasePosition.y).arg(databasePosition.z).arg(databasePosition.ori);
+            }
         }
 
         effectList.append(effectValues);

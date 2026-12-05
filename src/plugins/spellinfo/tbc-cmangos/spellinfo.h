@@ -32,8 +32,11 @@ class SpellInfo : public QObject, SpellInfoInterface
         EnumHash getEnums() const;
         QStringList getNames() const;
 
+        QString getSpellQuery();
+        QString getSpellQueryForSpell(uint32_t spellId) override;
         QStringList getModifiedSqlDataQueries();
         void setModifiedSqlDataResult(quint8 queryIndex, QSqlQuery& query);
+        void loadSpellFromQuery(QSqlQuery& query) override;
 
     signals:
         void progressShow(int maximum);

@@ -26,6 +26,9 @@ class SpellInfoInterface
         virtual QStringList getModifiedSqlDataQueries() { return QStringList(); }
         virtual void setModifiedSqlDataResult(quint8 queryIndex, QSqlQuery& query) { Q_UNUSED(queryIndex) Q_UNUSED(query) }
 
+        virtual void loadSpellFromQuery(QSqlQuery& query) {}
+        virtual QString getSpellQueryForSpell(uint32_t spellId) { return QString(); }
+
     /*
     signals:
         void progressShow(int maximum);

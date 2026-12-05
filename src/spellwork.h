@@ -34,6 +34,8 @@ class SpellWork : public QObject
 
         MainForm* getForm() { return m_form; }
 
+        void refreshSelectedSpell();
+
     signals:
         void pluginLoadingInit();
         void pluginLoadingFail();

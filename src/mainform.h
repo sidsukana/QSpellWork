@@ -161,6 +161,7 @@ class MainForm : public QMainWindow, public Ui::MainForm
         void slotSearchFromList(const QModelIndex &index);
         void slotLinkClicked(const QUrl &url);
         void slotWov();
+        void slotRefresh();
         void slotSettings();
         void slotModeShow();
         void slotModeCompare();
@@ -188,6 +189,7 @@ class MainForm : public QMainWindow, public Ui::MainForm
         QAction* m_actionAbout;
         QAction* m_actionSettings;
         QAction* m_actionWov;
+        QAction* m_actionRefresh;
 
         QVector<QFontComboBox*> m_comboBoxes;
         QVector<ComboBoxModel*> m_comboBoxModels;

@@ -303,6 +303,25 @@ EventList SpellWork::search(quint8 type)
     return eventList;
 }
 
+void SpellWork::refreshSelectedSpell()
+{
+    uint32_t spellId = m_form->getPage(QSW::PAGE_MAIN)->getSpellId();
+    QString query = m_activeSpellInfoPlugin->getSpellQueryForSpell(spellId);
+    if (query.count() == 0)
+        return;
+
+    QSqlQuery result(QSW::database());
+    result.setForwardOnly(true);
+    result.prepare(query);
+    result.exec();
+    bool success = result.next();
+    if (!success)
+        return;
+
+    m_activeSpellInfoPlugin->loadSpellFromQuery(result);
+    showInfo(spellId);
+}
+
 void SpellWork::showInfo(quint32 id, QSW::Pages pageId)
 {
     QVariantHash values = m_activeSpellInfoPlugin->getValues(id);

@@ -609,6 +609,19 @@ namespace Spell
     };
 }
 
+namespace SpellTargetPosition
+{
+    struct entry
+    {
+        uint32_t id;
+        uint32_t map;
+        float x;
+        float y;
+        float z;
+        float ori;
+    };
+}
+
 namespace SpellScriptTarget
 {
     struct entry

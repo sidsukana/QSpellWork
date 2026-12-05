@@ -50,6 +50,8 @@ MainForm::MainForm(QWidget* parent)
     mainToolBar->addSeparator();
     m_actionWov = mainToolBar->addAction(QIcon(":/png/wand.png"), "Wov");
     mainToolBar->addSeparator();
+    m_actionRefresh = mainToolBar->addAction(QIcon(":/png/refresh.png"), "Refresh");
+    mainToolBar->addSeparator();
     m_actionAbout = mainToolBar->addAction(QIcon(":/png/information.png"), "About");
 
     QShortcut* shortcut = new QShortcut(QKeySequence(QKeySequence::MoveToPreviousLine), this, SLOT(slotPrevRow()));
@@ -82,6 +84,9 @@ MainForm::MainForm(QWidget* parent)
 
     // Wov form connection
     connect(m_actionWov, SIGNAL(triggered()), this, SLOT(slotWov()));
+
+    // Wov form connection
+    connect(m_actionRefresh, SIGNAL(triggered()), this, SLOT(slotRefresh()));
 
     m_comboBoxes = { comboBox, comboBox_2, comboBox_3, comboBox_4, comboBox_5 };
     m_comboBoxModels.resize(5);
@@ -544,6 +549,11 @@ void MainForm::slotWov()
     //wov->setWindowIcon(QIcon(":/qsw/resources/mangos.ico"));
     //wov->setWindowTitle("WoW object view");
     //wov->show();
+}
+
+void MainForm::slotRefresh()
+{
+    m_sw->refreshSelectedSpell();
 }
 
 void MainForm::slotAbout()
