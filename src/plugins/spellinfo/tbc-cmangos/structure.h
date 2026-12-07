@@ -356,7 +356,17 @@ namespace Spell
 
         public:
 
-            meta(const entry* info) : m_info(info), m_destroyInfo(false) {}
+            meta(const entry* info) : m_info(info), m_destroyInfo(false), m_serverSide(0)
+            {
+                for (quint8 i = 0; i < MAX_EFFECT_INDEX; ++i)
+                {
+                    effectItemType[i] = info ? info->effectItemType[i] : 0;
+                    effectBonusMultiplier[i] = 0.0f;
+                    effectBonusMultiplierAP[i] = 0.0f;
+                    effectMiscValueServerside[i] = 0;
+                }
+                attributesServerside = 0;
+            }
 
             ~meta()
             {
@@ -527,7 +537,7 @@ namespace Spell
 
             const entry* m_info;
             bool m_destroyInfo;
-            bool m_serverSide;
+            quint8 m_serverSide;
 
             Q_PROPERTY(quint32 Id READ Id)
             Q_PROPERTY(quint32 Category READ Category)

@@ -1391,7 +1391,7 @@ QVariantHash SpellInfo::getValues(quint32 id) const
             if (spellProc.schoolMask != 0)
             {
                 values["procSchoolMask"] = spellProc.schoolMask;
-                values["procSchoolMaskNames"] = splitMask(spellInfo->schoolMask, getEnums()["SchoolMask"]);
+                values["procSchoolMaskNames"] = splitMask(spellProc.schoolMask, getEnums()["SchoolMask"]);
             }
             if (spellProc.spellFamilyName != 0)
             {
@@ -1635,7 +1635,7 @@ QVariantHash SpellInfo::getValues(quint32 id) const
             case 52:
             case 60:
                 scriptTarget = true;
-                if (spellInfo->effectImplicitTargetA[eff] == 60)
+                if (spellInfo->effectImplicitTargetB[eff] == 60)
                     coneTarget = true;
                 break;
             case 17:
