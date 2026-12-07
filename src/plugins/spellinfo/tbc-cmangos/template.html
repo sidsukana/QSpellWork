@@ -243,14 +243,26 @@ function toggleRegExp(event) {
 {{/procNames}}
 </ul>
 </details></li>
+{{#procSchoolMask}}<li>ProcSchoolMask: {{procSchoolMask}} ({{procSchoolMaskNames}})</li>{{/procSchoolMask}}
+{{#procFamilyId}}<li>ProcFamily: {{procFamilyId}} ({{procFamilyName}})</li>{{/procFamilyId}}
+{{#procEx}}<li><details open><summary>ProcExFlags: {{procEx}}</summary>
+<ul>
+{{#procExNames}}
+<li>{{value}} - {{name}}</li>
+{{/procExNames}}
+</ul></details></li>{{/procEx}}
+{{#procPpmRate}}<li>PpmRate: {{procPpmRate}}</li>{{/procPpmRate}}
+{{#procCooldown}}<li>ProcCategoryRecovery: {{procCooldown}}</li>{{/procCooldown}}
 {{/procFlags}}
 {{^procFlags}}
 <li>Chance: {{procChance}}, Charges: {{procCharges}}</li>
 {{/procFlags}}
 {{#maxAffectedTargets}}<li>MaxAffectedTargets: {{maxAffectedTargets}}</li>{{/maxAffectedTargets}}
 {{#areaId}}<li>Area: {{areaId}}</li>{{/areaId}}
+{{#spellGroup}}<li>{{spellGroup}}</li>{{/spellGroup}}
 {{#totem}}{{#hasTotem}}<li>Totem ({{totemIndex}}): TotemId: {{totemId}} Category: {{totemCategory}} {{#totemCategoryName}}({{totemCategoryName}}){{/totemCategoryName}} </li>{{/hasTotem}}{{/totem}}
 {{#reagent}}{{#hasReagent}}<li>Reagent ({{reagentIndex}}): {{reagentId}} Count: {{reagentCount}} {{#reagentName}}({{reagentName}}){{/reagentName}} </li>{{/hasReagent}}{{/reagent}}
+{{#spellScript}}<li>{{spellScript}}</li>{{/spellScript}}
 </ul>
 </div>
 </div>
@@ -331,6 +343,7 @@ EffectMiscServerside: {{miscValueC}}{{#miscValueCName}} ({{miscValueCName}}){{/m
 {{#scriptTargets}}
 {{#scriptTargetEntry}}<li>{{scriptTargetEntry}} ({{scriptTargetTypeName}})</li>{{/scriptTargetEntry}}
 {{/scriptTargets}}
+{{#targetCone}}<li>{{targetCone}}</li>{{/targetCone}}
 {{/id}}
 {{^id}}
 <li>NO EFFECT {{index}}</li>

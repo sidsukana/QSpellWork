@@ -12,6 +12,11 @@ Indexes m_internalSpells;
 QStringList m_modifiedStrings;
 std::unordered_multimap<uint32_t, SpellScriptTarget::entry> m_spellScriptTargets;
 std::unordered_multimap<uint32_t, SpellTargetPosition::entry> m_spellTargetPositions;
+std::unordered_multimap<uint32_t, SpellProcEvent::entry> m_spellProcEvents;
+std::unordered_multimap<uint32_t, SpellCone::entry> m_spellCones;
+std::unordered_multimap<uint32_t, SpellGroup::entry> m_spellGroups;
+std::unordered_multimap<uint32_t, SpellGroupSpell::entry> m_spellGroupSpells;
+std::unordered_multimap<uint32_t, SpellScripts::entry> m_spellScripts;
 std::unordered_map<uint32_t, ItemTemplate::entry> m_itemTemplates;
 
 bool SpellInfo::init()
@@ -88,55 +93,68 @@ QStringList SpellInfo::getModifiedSqlDataQueries()
         QStringLiteral("SELECT entry, type, targetEntry, inverseEffectMask FROM spell_script_target"),
         QStringLiteral("SELECT entry, name FROM item_template"),
         QStringLiteral("SELECT id, target_map, target_position_x, target_position_y, target_position_z, target_orientation FROM spell_target_position"),
+        QStringLiteral("SELECT entry, SchoolMask, SpellFamilyName, procEx, ppmRate, Cooldown FROM spell_proc_event"),
+        QStringLiteral("SELECT Id, ConeDegrees FROM spell_cone"),
+        QStringLiteral("SELECT Id, Rule, Name FROM spell_group"),
+        QStringLiteral("SELECT Id, SpellId FROM spell_group_spell"),
+        QStringLiteral("SELECT Id, ScriptName FROM spell_scripts"),
     };
 }
 
 void SpellInfo::setModifiedSqlDataResult(quint8 queryIndex, QSqlQuery& query)
 {
-    if (queryIndex == 0) // spell_template
+    switch (queryIndex)
     {
-        emit progressShow(query.size());
-        while (query.next())
+        case 0: // spell_template
         {
-            emit progressStep(query.at());
-            loadSpellFromQuery(query);
+            emit progressShow(query.size());
+            while (query.next())
+            {
+                emit progressStep(query.at());
+                loadSpellFromQuery(query);
+            }
+            emit progressHide();
+            break;
         }
-        emit progressHide();
-    }
-    else if (queryIndex == 1) // spell_script_target
-    {
-        while (query.next())
+        case 1: // spell_script_target
         {
-            SpellScriptTarget::entry target;
-            target.entry = query.value(0).toUInt();
-            target.type = query.value(1).toUInt();
-            target.targetEntry = query.value(2).toUInt();
-            target.inverseEffectMask = query.value(3).toUInt();
-            m_spellScriptTargets.emplace(target.entry, target);
+            loadSpellScriptTargetFromQuery(query);
+            break;
         }
-    }
-    else if (queryIndex == 2) // item_template
-    {
-        while (query.next())
+        case 2: // item_template
         {
-            ItemTemplate::entry item;
-            item.entry = query.value(0).toUInt();
-            item.name = query.value(1).toString();
-            m_itemTemplates.emplace(item.entry, item);
+            loadItemTemplateFromQuery(query);
+            break;
         }
-    }
-    else if (queryIndex == 3) // spell_target_position
-    {
-        while (query.next())
+        case 3: // spell_target_position
         {
-            SpellTargetPosition::entry position;
-            position.id = query.value(0).toUInt();
-            position.map = query.value(1).toUInt();
-            position.x = query.value(2).toFloat();
-            position.y = query.value(3).toFloat();
-            position.z = query.value(4).toFloat();
-            position.ori = query.value(5).toFloat();
-            m_spellTargetPositions.emplace(position.id, position);
+            loadSpellTargetPositionFromQuery(query);
+            break;
+        }
+        case 4: // spell_proc_event
+        {
+            loadSpellProcEventFromQuery(query);
+            break;
+        }
+        case 5: // spell_cone
+        {
+            loadSpellConeFromQuery(query);
+            break;
+        }
+        case 6: // spell_group
+        {
+            loadSpellGroupFromQuery(query);
+            break;
+        }
+        case 7: // spell_group_spell
+        {
+            loadSpellGroupSpellFromQuery(query);
+            break;
+        }
+        case 8: // spell_scripts
+        {
+            loadSpellScriptsFromQuery(query);
+            break;
         }
     }
 }
@@ -289,6 +307,105 @@ void SpellInfo::loadSpellFromQuery(QSqlQuery& query)
 
     metaSpell->setProperty("ServerSide", query.value(184));
     metaSpell->attributesServerside = query.value(185).toUInt();
+}
+
+void SpellInfo::loadSpellScriptTargetFromQuery(QSqlQuery& query)
+{
+    while (query.next())
+    {
+        SpellScriptTarget::entry target;
+        target.entry = query.value(0).toUInt();
+        target.type = query.value(1).toUInt();
+        target.targetEntry = query.value(2).toUInt();
+        target.inverseEffectMask = query.value(3).toUInt();
+        m_spellScriptTargets.emplace(target.entry, target);
+    }
+}
+
+void SpellInfo::loadItemTemplateFromQuery(QSqlQuery& query)
+{
+    while (query.next())
+    {
+        ItemTemplate::entry item;
+        item.entry = query.value(0).toUInt();
+        item.name = query.value(1).toString();
+        m_itemTemplates.emplace(item.entry, item);
+    }
+}
+
+void SpellInfo::loadSpellTargetPositionFromQuery(QSqlQuery& query)
+{
+    while (query.next())
+    {
+        SpellTargetPosition::entry position;
+        position.id = query.value(0).toUInt();
+        position.map = query.value(1).toUInt();
+        position.x = query.value(2).toFloat();
+        position.y = query.value(3).toFloat();
+        position.z = query.value(4).toFloat();
+        position.ori = query.value(5).toFloat();
+        m_spellTargetPositions.emplace(position.id, position);
+    }
+}
+
+void SpellInfo::loadSpellProcEventFromQuery(QSqlQuery& query)
+{
+    while (query.next())
+    {
+        SpellProcEvent::entry procEvent;
+        procEvent.entry = query.value(0).toUInt();
+        procEvent.schoolMask = query.value(1).toUInt();
+        procEvent.spellFamilyName = query.value(2).toUInt();
+        procEvent.procEx = query.value(3).toUInt();
+        procEvent.ppmRate = query.value(4).toUInt();
+        procEvent.Cooldown = query.value(5).toUInt();
+        m_spellProcEvents.emplace(procEvent.entry, procEvent);
+    }
+}
+
+void SpellInfo::loadSpellConeFromQuery(QSqlQuery& query)
+{
+    while (query.next())
+    {
+        SpellCone::entry cone;
+        cone.id = query.value(0).toUInt();
+        cone.cone = query.value(1).toInt();
+        m_spellCones.emplace(cone.id, cone);
+    }
+}
+
+void SpellInfo::loadSpellGroupFromQuery(QSqlQuery& query)
+{
+    while (query.next())
+    {
+        SpellGroup::entry group;
+        group.id = query.value(0).toUInt();
+        group.rule = query.value(1).toUInt();
+        group.name = query.value(2).toString();
+        m_spellGroups.emplace(group.id, group);
+    }
+}
+
+void SpellInfo::loadSpellGroupSpellFromQuery(QSqlQuery& query)
+{
+    while (query.next())
+    {
+        SpellGroupSpell::entry groupSpell;
+        groupSpell.id = query.value(0).toUInt();
+        groupSpell.spellId = query.value(1).toUInt();
+        m_spellGroupSpells.emplace(groupSpell.spellId, groupSpell);
+    }
+}
+
+void SpellInfo::loadSpellScriptsFromQuery(QSqlQuery& query)
+{
+    while (query.next())
+    {
+        SpellScripts::entry script;
+        script.id = query.value(0).toUInt();
+        script.name = query.value(1).toString();
+        m_spellScripts.emplace(script.id, script);
+    }
 }
 
 void SpellInfo::setEnums(EnumHash enums)
@@ -1267,6 +1384,30 @@ QVariantHash SpellInfo::getValues(quint32 id) const
     {
         values["procFlags"] = QString("0x" + QString("%0").arg(spellInfo->procFlags, 8, 16, QChar('0')).toUpper());
         values["procNames"] = splitMaskToList(spellInfo->procFlags, getEnums()["ProcFlags"]);
+        auto spellProcItr = m_spellProcEvents.find(spellInfo->id);
+        if (spellProcItr != m_spellProcEvents.end())
+        {
+            SpellProcEvent::entry& spellProc = spellProcItr->second;
+            if (spellProc.schoolMask != 0)
+            {
+                values["procSchoolMask"] = spellProc.schoolMask;
+                values["procSchoolMaskNames"] = splitMask(spellInfo->schoolMask, getEnums()["SchoolMask"]);
+            }
+            if (spellProc.spellFamilyName != 0)
+            {
+                values["procFamilyId"] = spellProc.spellFamilyName;
+                values["procFamilyName"] = getEnums()["SpellFamily"][spellProc.spellFamilyName];
+            }
+            if (spellProc.procEx != 0)
+            {
+                values["procEx"] = spellProc.procEx;
+                values["procExNames"] = splitMaskToList(spellProc.procEx, getEnums()["ProcFlagsEx"]);
+            }
+            if (spellProc.ppmRate != 0)
+                values["procPpmRate"] = spellProc.ppmRate;
+            if (spellProc.Cooldown != 0)
+                values["procCooldown"] = spellProc.Cooldown;
+        }
     }
 
     if (spellInfo->maxAffectedTargets)
@@ -1279,6 +1420,24 @@ QVariantHash SpellInfo::getValues(quint32 id) const
         }
     }
 
+    auto spellGroupSpellItr = m_spellGroupSpells.find(spellInfo->id);
+    if (spellGroupSpellItr != m_spellGroupSpells.end())
+    {
+        SpellGroupSpell::entry& spellGroupSpell = spellGroupSpellItr->second;
+        auto spellGroupItr = m_spellGroups.find(spellGroupSpell.id);
+        if (spellGroupItr != m_spellGroups.end())
+        {
+            SpellGroup::entry& spellGroup = spellGroupItr->second;
+            values["spellGroup"] = QString("SpellGroup: `%0` Rule: %1").arg(spellGroupItr->second.name).arg(getEnums()["SpellGroupRule"][spellGroup.rule]);
+        }
+    }
+
+    auto spellScriptItr = m_spellScripts.find(spellInfo->id);
+    if (spellScriptItr != m_spellScripts.end())
+    {
+        SpellScripts::entry& spellScript = spellScriptItr->second;
+        values["spellScript"] = QString("SpellScriptName: %0").arg(spellScript.name);
+    }
 
     QVariantList effectList;
     for (quint8 eff = 0; eff < MAX_EFFECT_INDEX; ++eff)
@@ -1440,6 +1599,7 @@ QVariantHash SpellInfo::getValues(quint32 id) const
 
         bool scriptTarget = false;
         bool databasePosition = false;
+        bool coneTarget = false;
         switch (spellInfo->effectImplicitTargetA[eff])
         {
             case 7:
@@ -1451,9 +1611,16 @@ QVariantHash SpellInfo::getValues(quint32 id) const
             case 52:
             case 60:
                 scriptTarget = true;
+                if (spellInfo->effectImplicitTargetA[eff] == 60)
+                    coneTarget = true;
                 break;
             case 17:
                 databasePosition = true;
+                break;
+            case 24:
+            case 54:
+            case 59:
+                coneTarget = true;
                 break;
         }
 
@@ -1468,9 +1635,16 @@ QVariantHash SpellInfo::getValues(quint32 id) const
             case 52:
             case 60:
                 scriptTarget = true;
+                if (spellInfo->effectImplicitTargetA[eff] == 60)
+                    coneTarget = true;
                 break;
             case 17:
                 databasePosition = true;
+                break;
+            case 24:
+            case 54:
+            case 59:
+                coneTarget = true;
                 break;
         }
 
@@ -1503,6 +1677,16 @@ QVariantHash SpellInfo::getValues(quint32 id) const
             {
                 SpellTargetPosition::entry& databasePosition = positionItr->second;
                 effectValues["databasePosition"] = QString("MapId: %0 X: %1 Y: %2 Z: %3 O: %4").arg(databasePosition.map).arg(databasePosition.x).arg(databasePosition.y).arg(databasePosition.z).arg(databasePosition.ori);
+            }
+        }
+
+        if (coneTarget)
+        {
+            auto coneItr = m_spellCones.find(spellInfo->id);
+            if (coneItr != m_spellCones.end())
+            {
+                SpellCone::entry& cone = coneItr->second;
+                effectValues["targetCone"] = QString("Cone: %0 degrees").arg(cone.cone);
             }
         }
 

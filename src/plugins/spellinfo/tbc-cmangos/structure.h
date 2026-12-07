@@ -609,6 +609,34 @@ namespace Spell
     };
 }
 
+namespace SpellCone
+{
+    struct entry
+    {
+        uint32_t id;
+        int32_t cone;
+    };
+}
+
+namespace SpellGroup
+{
+    struct entry
+    {
+        uint32_t id;
+        uint32_t rule;
+        QString name;
+    };
+}
+
+namespace SpellGroupSpell
+{
+    struct entry
+    {
+        uint32_t id;
+        uint32_t spellId;
+    };
+}
+
 namespace SpellTargetPosition
 {
     struct entry
@@ -619,6 +647,28 @@ namespace SpellTargetPosition
         float y;
         float z;
         float ori;
+    };
+}
+
+namespace SpellProcEvent
+{
+    struct entry
+    {
+        uint32_t entry;
+        uint32_t schoolMask;
+        uint32_t spellFamilyName;
+        uint32_t procEx;
+        uint32_t ppmRate;
+        uint32_t Cooldown;
+    };
+}
+
+namespace SpellScripts
+{
+    struct entry
+    {
+        uint32_t id;
+        QString name;
     };
 }
 

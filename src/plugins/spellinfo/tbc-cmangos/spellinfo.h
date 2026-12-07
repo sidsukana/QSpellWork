@@ -37,6 +37,14 @@ class SpellInfo : public QObject, SpellInfoInterface
         QStringList getModifiedSqlDataQueries();
         void setModifiedSqlDataResult(quint8 queryIndex, QSqlQuery& query);
         void loadSpellFromQuery(QSqlQuery& query) override;
+        void loadSpellScriptTargetFromQuery(QSqlQuery& query);
+        void loadItemTemplateFromQuery(QSqlQuery& query);
+        void loadSpellTargetPositionFromQuery(QSqlQuery& query);
+        void loadSpellProcEventFromQuery(QSqlQuery& query);
+        void loadSpellConeFromQuery(QSqlQuery& query);
+        void loadSpellGroupFromQuery(QSqlQuery& query);
+        void loadSpellGroupSpellFromQuery(QSqlQuery& query);
+        void loadSpellScriptsFromQuery(QSqlQuery& query);
 
     signals:
         void progressShow(int maximum);
