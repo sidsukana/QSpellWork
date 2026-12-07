@@ -15,6 +15,15 @@
 #endif
 
 
+namespace ItemTemplate
+{
+    struct entry
+    {
+        uint32_t entry;
+        QString name;
+    };
+}
+
 namespace SkillLine
 {
     struct entry
@@ -315,7 +324,17 @@ namespace Spell
 
         public:
 
-            meta(const entry* info) : m_info(info), m_destroyInfo(false) {}
+            meta(const entry* info) : m_info(info), m_destroyInfo(false), m_serverSide(0)
+            {
+                for (quint8 i = 0; i < MAX_EFFECT_INDEX; ++i)
+                {
+                    effectItemType[i] = info ? info->effectItemType[i] : 0;
+                    effectBonusMultiplier[i] = 0.0f;
+                    effectBonusMultiplierAP[i] = 0.0f;
+                    effectMiscValueServerside[i] = 0;
+                }
+                attributesServerside = 0;
+            }
 
             ~meta()
             {
@@ -338,6 +357,7 @@ namespace Spell
 
             const entry* getInfo() const { Q_ASSERT(m_info); return m_info; }
 
+            quint64    effectItemType[MAX_EFFECT_INDEX];                // 107-109
             float      effectBonusMultiplier[3];                        // 173-175
             float      effectBonusMultiplierAP[3];                      // 176-178
             quint32    attributesServerside;
@@ -477,7 +497,7 @@ namespace Spell
 
             const entry* m_info;
             bool m_destroyInfo;
-            bool m_serverSide;
+            quint8 m_serverSide;
 
             Q_PROPERTY(quint32 Id READ Id)
             Q_PROPERTY(quint32 School READ School)
@@ -549,6 +569,82 @@ namespace Spell
             Q_PROPERTY(qint32 Duration READ Duration)
             Q_PROPERTY(QString NameWithRank READ NameWithRank)
             Q_PROPERTY(quint8 ServerSide READ getServerSide WRITE setServerSide)
+    };
+}
+
+namespace SpellCone
+{
+    struct entry
+    {
+        uint32_t id;
+        int32_t cone;
+    };
+}
+
+namespace SpellGroup
+{
+    struct entry
+    {
+        uint32_t id;
+        uint32_t rule;
+        QString name;
+    };
+}
+
+namespace SpellGroupSpell
+{
+    struct entry
+    {
+        uint32_t id;
+        uint32_t spellId;
+    };
+}
+
+namespace SpellTargetPosition
+{
+    struct entry
+    {
+        uint32_t id;
+        uint32_t map;
+        float x;
+        float y;
+        float z;
+        float ori;
+    };
+}
+
+namespace SpellProcEvent
+{
+    struct entry
+    {
+        uint32_t entry;
+        uint32_t schoolMask;
+        uint32_t spellFamilyName;
+        uint32_t procEx;
+        uint32_t ppmRate;
+        uint32_t Cooldown;
+    };
+}
+
+namespace SpellScripts
+{
+    struct entry
+    {
+        uint32_t id;
+        QString name;
+    };
+}
+
+namespace SpellScriptTarget
+{
+    struct entry
+    {
+        uint32_t entry;
+        uint8_t type;
+        uint16_t targetEntry;
+        uint16_t inverseEffectMask;
+
+        bool CanNotHitWithSpellEffect(uint32_t effect) const { return (inverseEffectMask & (1 << effect)) != 0; }
     };
 }
 

@@ -235,7 +235,19 @@ function toggleRegExp(event) {
 {{^procFlags}}
 <li>Chance: {{procChance}}, Charges: {{procCharges}}</li>
 {{/procFlags}}
+{{#procSchoolMask}}<li>ProcSchoolMask: {{procSchoolMask}} ({{procSchoolMaskNames}})</li>{{/procSchoolMask}}
+{{#procFamilyId}}<li>ProcFamily: {{procFamilyId}} ({{procFamilyName}})</li>{{/procFamilyId}}
+{{#procEx}}<li><details open><summary>ProcExFlags: {{procEx}}</summary>
+<ul>
+{{#procExNames}}
+<li>{{value}} - {{name}}</li>
+{{/procExNames}}
+</ul></details></li>{{/procEx}}
+{{#procPpmRate}}<li>PpmRate: {{procPpmRate}}</li>{{/procPpmRate}}
+{{#procCooldown}}<li>ProcCategoryRecovery: {{procCooldown}} ms</li>{{/procCooldown}}
 {{#maxAffectedTargets}}<li>MaxAffectedTargets: {{maxAffectedTargets}}</li>{{/maxAffectedTargets}}
+{{#spellGroup}}<li>{{spellGroup}}</li>{{/spellGroup}}
+{{#spellScript}}<li>{{spellScript}}</li>{{/spellScript}}
 </ul>
 </div>
 </div>
@@ -256,6 +268,7 @@ function toggleRegExp(event) {
 {{#bonusMultiplier}}, SP Coeff: {{bonusMultiplier}}{{/bonusMultiplier}}
 {{#bonusMultiplierAP}}, AP Coeff: {{bonusMultiplierAP}}{{/bonusMultiplierAP}}</li>
 <li>Targets: ({{targetA}}, {{targetB}}) ({{targetNameA}}, {{targetNameB}})</li>
+{{#databasePosition}}<li>DatabasePosition: {{databasePosition}}</li>{{/databasePosition}}
 {{#auraId}}
 <li>Aura: {{auraId}} ({{auraName}}), value: {{basePoints}}, misc: {{miscValue}} ({{mods}}), periodic: {{amplitude}}</li>
 {{/auraId}}
@@ -287,7 +300,8 @@ function toggleRegExp(event) {
 {{/triggerId}}
 {{#chainTarget}}<li>EffectChainTarget: {{chainTarget}}</li>{{/chainTarget}}
 {{#mechanicId}}<li>EffectMechanic: {{mechanicId}} ({{mechanicName}})</li>{{/mechanicId}}
-{{#itemType}}<li>EffectItemType: {{itemType}}</li>{{/itemType}}
+{{#itemType}}<li>EffectItemType: {{itemType}}{{#itemName}} ({{itemName}}){{/itemName}}</li>{{/itemType}}
+{{#classMask}}<li>ClassMask: {{classMask}}</li>{{/classMask}}
 {{#affectInfo}}
 <ul>
 {{#hasSkill}}
@@ -298,6 +312,11 @@ function toggleRegExp(event) {
 {{/hasSkill}}
 </ul>
 {{/affectInfo}}
+{{#hasScriptTargets}}Script Targets:<br/>{{/hasScriptTargets}}
+{{#scriptTargets}}
+{{#scriptTargetEntry}}<li>{{scriptTargetEntry}} ({{scriptTargetTypeName}})</li>{{/scriptTargetEntry}}
+{{/scriptTargets}}
+{{#targetCone}}<li>{{targetCone}}</li>{{/targetCone}}
 {{/id}}
 {{^id}}
 <li>NO EFFECT {{index}}</li>

@@ -1000,5 +1000,57 @@
         { "key": "Taken harmful periodic", "value": "0x00080000"},
         { "key": "Taken any damage", "value": "0x00100000"},
         { "key": "On trap activation", "value": "0x00200000"}
+    ],
+    "SchoolMask":
+    [
+        { "key": "SCHOOL_MASK_NONE", "value": "0x00"},
+        { "key": "SCHOOL_MASK_PHYSICAL", "value": "0x01"},
+        { "key": "SCHOOL_MASK_HOLY", "value": "0x02"},
+        { "key": "SCHOOL_MASK_FIRE", "value": "0x04"},
+        { "key": "SCHOOL_MASK_NATURE", "value": "0x08"},
+        { "key": "SCHOOL_MASK_FROST", "value": "0x10"},
+        { "key": "SCHOOL_MASK_SHADOW", "value": "0x20"},
+        { "key": "SCHOOL_MASK_ARCANE", "value": "0x40"},
+        { "key": "SCHOOL_MASK_SPELL", "value": "0x7C"},
+        { "key": "SCHOOL_MASK_MAGIC", "value": "0x7E"},
+        { "key": "SCHOOL_MASK_ALL", "value": "0x7F"}
+    ],
+    "ProcFlagsEx":
+    [
+        { "key": "PROC_EX_NORMAL_HIT", "value": "0x00000001"},
+        { "key": "PROC_EX_CRITICAL_HIT", "value": "0x00000002"},
+        { "key": "PROC_EX_MISS", "value": "0x00000004"},
+        { "key": "PROC_EX_RESIST", "value": "0x00000008"},
+        { "key": "PROC_EX_DODGE", "value": "0x00000010"},
+        { "key": "PROC_EX_PARRY", "value": "0x00000020"},
+        { "key": "PROC_EX_BLOCK", "value": "0x00000040"},
+        { "key": "PROC_EX_EVADE", "value": "0x00000080"},
+        { "key": "PROC_EX_IMMUNE", "value": "0x00000100"},
+        { "key": "PROC_EX_DEFLECT", "value": "0x00000200"},
+        { "key": "PROC_EX_ABSORB", "value": "0x00000400"},
+        { "key": "PROC_EX_REFLECT", "value": "0x00000800"},
+        { "key": "PROC_EX_INTERRUPT", "value": "0x00001000"},
+        { "key": "PROC_EX_RESERVED1", "value": "0x00002000"},
+        { "key": "PROC_EX_RESERVED2", "value": "0x00004000"},
+        { "key": "PROC_EX_RESERVED3", "value": "0x00008000"},
+        { "key": "PROC_EX_EX_TRIGGER_ON_NO_DAMAGE", "value": "0x00010000"},
+        { "key": "PROC_EX_EX_ONE_TIME_TRIGGER", "value": "0x00020000"},
+        { "key": "PROC_EX_PERIODIC_POSITIVE", "value": "0x00040000"},
+        { "key": "PROC_EX_CAST_END", "value": "0x00080000"},
+        { "key": "PROC_EX_MAGNET", "value": "0x00100000"}
+    ],
+    "SpellGroupRule":
+    [
+        { "key": "UNIQUE", "value": 1},
+        { "key": "UNIQUE_PER_CASTER", "value": 2}
+    ],
+    "ScriptTargetType":
+    [
+    	{ "key": "GAMEOBJECT", "value": 0},
+        { "key": "CREATURE", "value": 1},
+        { "key": "CREATURE_DEAD", "value": 2},
+        { "key": "CREATURE_GUID", "value": 3},
+        { "key": "GAMEOBJECT_GUID", "value": 4},
+        { "key": "STRING_ID", "value": 5}
     ]
 }
