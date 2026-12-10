@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.27)
 
-project(QSpellWork VERSION 2.5.0 LANGUAGES CXX)
+project(QSpellWork VERSION 2.5.1 LANGUAGES CXX)
 
 set(CMAKE_INSTALL_PREFIX ${CMAKE_BINARY_DIR}/install CACHE PATH "Install directory" FORCE)
 
