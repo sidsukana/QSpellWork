@@ -14,6 +14,15 @@
 #pragma pack(push,1)
 #endif
 
+namespace ItemTemplate
+{
+    struct entry
+    {
+        uint32_t entry;
+        QString name;
+    };
+}
+
 namespace AreaTable
 {
     struct entry
@@ -406,7 +415,15 @@ namespace Spell
 
         public:
 
-            meta(const entry* info) : m_info(info), m_destroyInfo(false) {}
+            meta(const entry* info) : m_info(info), m_destroyInfo(false), m_serverSide(0)
+            {
+                for (quint8 i = 0; i < MAX_EFFECT_INDEX; ++i)
+                {
+                    effectBonusMultiplierAP[i] = 0.0f;
+                    effectMiscValueServerside[i] = 0;
+                }
+                attributesServerside = 0;
+            }
 
             ~meta()
             {
@@ -586,7 +603,7 @@ namespace Spell
 
             const entry* m_info;
             bool m_destroyInfo;
-            bool m_serverSide;
+            quint8 m_serverSide;
 
         Q_PROPERTY(quint32 Id READ Id)
         Q_PROPERTY(quint32 Category READ Category)
@@ -674,6 +691,118 @@ namespace Spell
         Q_PROPERTY(QString NameWithRank READ NameWithRank)
         Q_PROPERTY(quint8 ServerSide READ getServerSide WRITE setServerSide)
     };
+}
+
+namespace SpellCone
+{
+    struct entry
+    {
+        uint32_t id;
+        int32_t cone;
+    };
+}
+
+namespace SpellGroup
+{
+    struct entry
+    {
+        uint32_t id;
+        uint32_t rule;
+        QString name;
+    };
+}
+
+namespace SpellGroupSpell
+{
+    struct entry
+    {
+        uint32_t id;
+        uint32_t spellId;
+    };
+}
+
+namespace SpellTargetPosition
+{
+    struct entry
+    {
+        uint32_t id;
+        uint32_t map;
+        float x;
+        float y;
+        float z;
+        float ori;
+    };
+}
+
+namespace SpellProcEvent
+{
+    struct entry
+    {
+        uint32_t entry;
+        uint32_t schoolMask;
+        uint32_t spellFamilyName;
+        uint32_t procEx;
+        uint32_t ppmRate;
+        uint32_t Cooldown;
+    };
+}
+
+namespace SpellScripts
+{
+    struct entry
+    {
+        uint32_t id;
+        QString name;
+    };
+}
+
+namespace SpellScriptTarget
+{
+    struct entry
+    {
+        uint32_t entry;
+        uint8_t type;
+        uint16_t targetEntry;
+        uint16_t inverseEffectMask;
+
+        bool CanNotHitWithSpellEffect(uint32_t effect) const { return (inverseEffectMask & (1 << effect)) != 0; }
+    };
+}
+
+namespace SummonProperties
+{
+    struct entry
+    {
+        uint32_t Id;
+        uint32_t Group;
+        uint32_t FactionId;
+        uint32_t Title;
+        uint32_t Slot;
+        uint32_t Flags;
+    };
+
+    DBCFile& getDbc();
+    quint32 getRecordCount();
+    const entry* getRecord(quint32 id, bool realId = false);
+}
+
+namespace TotemCategory
+{
+    struct entry
+    {
+        quint32     id;
+        quint32     nameOffset;
+        quint32     nameLocalizedOffset[15];
+        quint32     nameFlags;
+        quint32     categoryType;
+        quint32     categoryMask;
+
+        const QString name() const;
+    };
+
+    DBCFile& getDbc();
+    quint32 getRecordCount();
+    const entry* getRecord(quint32 id, bool realId = false);
 }
 
 #if defined( __GNUC__ )

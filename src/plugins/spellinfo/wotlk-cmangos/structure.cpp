@@ -299,3 +299,42 @@ const AreaGroup::entry* AreaGroup::getRecord(quint32 id, bool realId)
 {
     return (realId ? getDbc().getEntry<entry>(id) : getDbc().getRecord<entry>(id));
 }
+
+// SummonProperties.dbc
+DBCFile& SummonProperties::getDbc()
+{
+    static DBCFile dbc("SummonProperties.dbc");
+    return dbc;
+}
+
+quint32 SummonProperties::getRecordCount()
+{
+    return getDbc().getRecordCount();
+}
+
+const SummonProperties::entry* SummonProperties::getRecord(quint32 id, bool realId)
+{
+    return (realId ? getDbc().getEntry<entry>(id) : getDbc().getRecord<entry>(id));
+}
+
+// TotemCategory.dbc
+DBCFile& TotemCategory::getDbc()
+{
+    static DBCFile dbc("TotemCategory.dbc");
+    return dbc;
+}
+
+quint32 TotemCategory::getRecordCount()
+{
+    return getDbc().getRecordCount();
+}
+
+const TotemCategory::entry* TotemCategory::getRecord(quint32 id, bool realId)
+{
+    return (realId ? getDbc().getEntry<entry>(id) : getDbc().getRecord<entry>(id));
+}
+
+const QString TotemCategory::entry::name() const
+{
+    return getDbc().getString(nameOffset);
+}

@@ -1389,5 +1389,108 @@
         { "key": "Taken off-hand melee attacks", "value": "0x00400000"},
         { "key": "Successful off-hand melee attacks", "value": "0x00800000"},
         { "key": "On death", "value": "0x01000000"}
+    ],
+    "ProcFlagsEx":
+    [
+        { "key": "PROC_EX_NORMAL_HIT", "value": "0x00000001"},
+        { "key": "PROC_EX_CRITICAL_HIT", "value": "0x00000002"},
+        { "key": "PROC_EX_MISS", "value": "0x00000004"},
+        { "key": "PROC_EX_RESIST", "value": "0x00000008"},
+        { "key": "PROC_EX_DODGE", "value": "0x00000010"},
+        { "key": "PROC_EX_PARRY", "value": "0x00000020"},
+        { "key": "PROC_EX_BLOCK", "value": "0x00000040"},
+        { "key": "PROC_EX_EVADE", "value": "0x00000080"},
+        { "key": "PROC_EX_IMMUNE", "value": "0x00000100"},
+        { "key": "PROC_EX_DEFLECT", "value": "0x00000200"},
+        { "key": "PROC_EX_ABSORB", "value": "0x00000400"},
+        { "key": "PROC_EX_REFLECT", "value": "0x00000800"},
+        { "key": "PROC_EX_INTERRUPT", "value": "0x00001000"},
+        { "key": "PROC_EX_FULL_BLOCK", "value": "0x00002000"},
+        { "key": "PROC_EX_RESERVED2", "value": "0x00004000"},
+        { "key": "PROC_EX_RESERVED3", "value": "0x00008000"},
+        { "key": "PROC_EX_EX_TRIGGER_ON_NO_DAMAGE", "value": "0x00010000"},
+        { "key": "PROC_EX_EX_ONE_TIME_TRIGGER", "value": "0x00020000"},
+        { "key": "PROC_EX_PERIODIC_POSITIVE", "value": "0x00040000"},
+        { "key": "PROC_EX_CAST_END", "value": "0x00080000"},
+        { "key": "PROC_EX_MAGNET", "value": "0x00100000"}
+    ],
+    "SpellGroupRule":
+    [
+        { "key": "UNIQUE", "value": 1},
+        { "key": "UNIQUE_PER_CASTER", "value": 2}
+    ],
+    "SummonPropertiesBasePointsSpecifier":
+    [
+        { "key": "HEALTH", "value": 1},
+        { "key": "NUM_UNITS_MIN_ONE", "value": 2},
+        { "key": "SEAT_NUMBER", "value": 3},
+        { "key": "RIDE_SPELL", "value": 4},
+        { "key": "CREATURE_LEVEL", "value": 5},
+        { "key": "MAX_SUMMONS", "value": 6},
+        { "key": "NUM_UNITS_FAIL_BELOW_ONE", "value": 7}
+    ],
+    "SummonPropGroup":
+    [
+        { "key": "WILD", "value": 0},
+        { "key": "FRIENDLY", "value": 1},
+        { "key": "PETS", "value": 2},
+        { "key": "CONTROLLABLE", "value": 3},
+        { "key": "VEHICLE", "value": 4},
+        { "key": "UNCONTROLLABLE_VEHICLE", "value": 5}
+    ],
+    "SummonPropSlot":
+    [
+        { "key": "NONE", "value": 0},
+        { "key": "TOTEM_1", "value": 1},
+        { "key": "TOTEM_2", "value": 2},
+        { "key": "TOTEM_3", "value": 3},
+        { "key": "TOTEM_4", "value": 4},
+        { "key": "CRITTER", "value": 5},
+        { "key": "QUEST_PLAYERS_ONLY", "value": 6},
+        { "key": "ANY_AVAILABLE_TOTEM", "value": -1}
+    ],
+    "SummonPropFlags":
+    [
+        { "key": "ATTACK_SUMMONER", "value": "0x00000001"},
+        { "key": "HELP_WHEN_SUMMONED_IN_COMBAT", "value": "0x00000002"},
+        { "key": "USE_LEVEL_OFFSET", "value": "0x00000004"},
+        { "key": "DESPAWN_ON_SUMMONER_DEATH", "value": "0x00000008"},
+        { "key": "ONLY_VISIBLE_TO_SUMMONER", "value": "0x00000010"},
+        { "key": "CANNOT_DISMISS_PET", "value": "0x00000020"},
+        { "key": "USE_DEMON_TIMEOUT", "value": "0x00000040"},
+        { "key": "UNLIMITED_SUMMONS", "value": "0x00000080"},
+        { "key": "USE_CREATURE_LEVEL", "value": "0x00000100"},
+        { "key": "JOIN_SUMMONERS_SPAWN_GROUP", "value": "0x00000200"},
+        { "key": "DO_NOT_TOGGLE", "value": "0x00000400"},
+        { "key": "DESPAWN_WHEN_EXPIRED", "value": "0x00000800"},
+        { "key": "USE_SUMMONER_FACTION", "value": "0x00001000"},
+        { "key": "DO_NOT_FOLLOW_MOUNTED_SUMMONER", "value": "0x00002000"},
+        { "key": "SAVE_PET_AUTOCAST", "value": "0x00004000"},
+        { "key": "IGNORE_SUMMONERS_PHASE", "value": "0x00008000"}
+    ],
+    "SummonTitleUnitName":
+    [
+        { "key": "NONE", "value": 0},
+        { "key": "PET", "value": 1},
+        { "key": "GUARDIAN", "value": 2},
+        { "key": "MINION", "value": 3},
+        { "key": "TOTEM", "value": 4},
+        { "key": "COMPANION", "value": 5},
+        { "key": "RUNEBLADE", "value": 6},
+        { "key": "CONSTRUCT", "value": 7},
+        { "key": "OPPONENT", "value": 8},
+        { "key": "VEHICLE", "value": 9},
+        { "key": "MOUNT", "value": 10},
+        { "key": "LIGHTWELL", "value": 11},
+        { "key": "BUTLER", "value": 12}
+    ],
+    "ScriptTargetType":
+    [
+        { "key": "GAMEOBJECT", "value": 0},
+        { "key": "CREATURE", "value": 1},
+        { "key": "CREATURE_DEAD", "value": 2},
+        { "key": "CREATURE_GUID", "value": 3},
+        { "key": "GAMEOBJECT_GUID", "value": 4},
+        { "key": "STRING_ID", "value": 5}
     ]
 }

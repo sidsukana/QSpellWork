@@ -250,6 +250,16 @@ function toggleRegExp(event) {
 {{/procNames}}
 </ul>
 </details></li>
+{{#procSchoolMask}}<li>ProcSchoolMask: {{procSchoolMask}} ({{procSchoolMaskNames}})</li>{{/procSchoolMask}}
+{{#procFamilyId}}<li>ProcFamily: {{procFamilyId}} ({{procFamilyName}})</li>{{/procFamilyId}}
+{{#procEx}}<li><details open><summary>ProcExFlags: {{procEx}}</summary>
+<ul>
+{{#procExNames}}
+<li>{{value}} - {{name}}</li>
+{{/procExNames}}
+</ul></details></li>{{/procEx}}
+{{#procPpmRate}}<li>PpmRate: {{procPpmRate}}</li>{{/procPpmRate}}
+{{#procCooldown}}<li>ProcCategoryRecovery: {{procCooldown}} ms</li>{{/procCooldown}}
 {{/procFlags}}
 {{^procFlags}}
 <li>Chance: {{procChance}}, Charges: {{procCharges}}</li>
@@ -269,6 +279,10 @@ function toggleRegExp(event) {
 {{#spellDifficultySpells10Heroic}}<li><b>Difficulty 25-normal spell:</b> <a href='http://spellwork/{{spellDifficultySpells10Heroic}}' class='blue_link'>{{spellDifficultySpells10Heroic}} - {{spellDifficultySpells10HeroicName}}</a></li>{{/spellDifficultySpells10Heroic}}
 {{#spellDifficultySpells25Normal}}<li><b>Difficulty 10-heroic spell:</b> <a href='http://spellwork/{{spellDifficultySpells25Normal}}' class='blue_link'>{{spellDifficultySpells25Normal}} - {{spellDifficultySpells25NormalName}}</a></li>{{/spellDifficultySpells25Normal}}
 {{#spellDifficultySpells25Heroic}}<li><b>Difficulty 25-heroic spell:</b> <a href='http://spellwork/{{spellDifficultySpells25Heroic}}' class='blue_link'>{{spellDifficultySpells25Heroic}} - {{spellDifficultySpells25HeroicName}}</a></li>{{/spellDifficultySpells25Heroic}}
+{{#spellGroup}}<li>{{spellGroup}}</li>{{/spellGroup}}
+{{#totem}}{{#hasTotem}}<li>Totem ({{totemIndex}}): TotemId: {{totemId}} {{#totemName}}({{totemName}}) {{/totemName}}Category: {{totemCategory}} {{#totemCategoryName}}({{totemCategoryName}}){{/totemCategoryName}} </li>{{/hasTotem}}{{/totem}}
+{{#reagent}}{{#hasReagent}}<li>Reagent ({{reagentIndex}}): {{reagentId}} {{#reagentName}}({{reagentName}}) {{/reagentName}}Count: {{reagentCount}} </li>{{/hasReagent}}{{/reagent}}
+{{#spellScript}}<li>{{spellScript}}</li>{{/spellScript}}
 </ul>
 </div>
 </div>
@@ -289,12 +303,24 @@ function toggleRegExp(event) {
 {{#bonusMultiplier}}, SP Coeff: {{bonusMultiplier}}{{/bonusMultiplier}}
 {{#bonusMultiplierAP}}, AP Coeff: {{bonusMultiplierAP}}{{/bonusMultiplierAP}}</li>
 <li>Targets: ({{targetA}}, {{targetB}}) ({{targetNameA}}, {{targetNameB}})</li>
+{{#databasePosition}}<li>DatabasePosition: {{databasePosition}}</li>{{/databasePosition}}
 {{#auraId}}
 <li>Aura: {{auraId}} ({{auraName}}), value: {{basePoints}}, miscA: {{miscValueA}} ({{mods}}), miscB: {{miscValueB}}, periodic: {{amplitude}}</li>
 {{/auraId}}
 {{^auraId}}
 {{#miscValueA}}<li>EffectMiscValueA: {{miscValueA}}</li>{{/miscValueA}}
 {{#miscValueB}}<li>EffectMiscValueB: {{miscValueB}}</li>{{/miscValueB}}
+{{#hasSummonProps}}<li>Group: {{summonPropertiesGroup}} ({{summonPropertiesGroupNames}}) FactionId: {{summonPropertiesFaction}} Title: {{summonPropertiesTitle}} ({{summonPropertiesTitleNames}}) Slot: {{summonPropertiesSlot}} ({{summonPropertiesSlotNames}})</li>{{/hasSummonProps}}
+{{#summonPropertiesFlags}}<li><details open><summary>SummonPropFlags: {{summonPropertiesFlags}}</summary>
+<ul>
+{{#summonPropertiesFlagNames}}
+<li>{{value}} - {{name}}</li>
+{{/summonPropertiesFlagNames}}
+</ul></details></li>{{/summonPropertiesFlags}}
+{{#miscValueC}}
+<li>
+EffectMiscServerside: {{miscValueC}}{{#miscValueCName}} ({{miscValueCName}}){{/miscValueCName}}
+</li>{{/miscValueC}}
 {{#amplitude}}<li>EffectAmplitude: {{amplitude}}</li>{{/amplitude}}
 {{/auraId}}
 {{#radiusId}}<li>Radius: {{radiusId}} ({{radiusValue}})</li>{{/radiusId}}
@@ -332,6 +358,11 @@ function toggleRegExp(event) {
 {{/hasSkill}}
 </ul>
 {{/affectInfo}}
+{{#hasScriptTargets}}Script Targets:<br/>{{/hasScriptTargets}}
+{{#scriptTargets}}
+{{#scriptTargetEntry}}<li>{{scriptTargetEntry}} ({{scriptTargetTypeName}})</li>{{/scriptTargetEntry}}
+{{/scriptTargets}}
+{{#targetCone}}<li>{{targetCone}}</li>{{/targetCone}}
 {{/id}}
 {{^id}}
 <li>NO EFFECT {{index}}</li>
