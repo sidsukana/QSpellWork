@@ -260,8 +260,8 @@ function toggleRegExp(event) {
 {{#maxAffectedTargets}}<li>MaxAffectedTargets: {{maxAffectedTargets}}</li>{{/maxAffectedTargets}}
 {{#areaId}}<li>Area: {{areaId}}</li>{{/areaId}}
 {{#spellGroup}}<li>{{spellGroup}}</li>{{/spellGroup}}
-{{#totem}}{{#hasTotem}}<li>Totem ({{totemIndex}}): TotemId: {{totemId}} Category: {{totemCategory}} {{#totemCategoryName}}({{totemCategoryName}}){{/totemCategoryName}} </li>{{/hasTotem}}{{/totem}}
-{{#reagent}}{{#hasReagent}}<li>Reagent ({{reagentIndex}}): {{reagentId}} Count: {{reagentCount}} {{#reagentName}}({{reagentName}}){{/reagentName}} </li>{{/hasReagent}}{{/reagent}}
+{{#totem}}{{#hasTotem}}<li>Totem ({{totemIndex}}): TotemId: {{totemId}} {{#totemName}}({{totemName}}) {{/totemName}}Category: {{totemCategory}} {{#totemCategoryName}}({{totemCategoryName}}){{/totemCategoryName}} </li>{{/hasTotem}}{{/totem}}
+{{#reagent}}{{#hasReagent}}<li>Reagent ({{reagentIndex}}): {{reagentId}} {{#reagentName}}({{reagentName}}) {{/reagentName}}Count: {{reagentCount}} </li>{{/hasReagent}}{{/reagent}}
 {{#spellScript}}<li>{{spellScript}}</li>{{/spellScript}}
 </ul>
 </div>

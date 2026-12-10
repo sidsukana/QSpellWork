@@ -1280,10 +1280,12 @@ QVariantHash SpellInfo::getValues(quint32 id) const
         totemValues["hasTotem"] = spellInfo->totem[i] != 0 || spellInfo->totemCategory[i] != 0;
         totemValues["totemIndex"] = i;
         totemValues["totemId"] = spellInfo->totem[i];
+        auto nameItr = m_itemTemplates.find(spellInfo->totem[i]);
+        if (nameItr != m_itemTemplates.end())
+            totemValues["totemName"] = nameItr->second.name;
         totemValues["totemCategory"] = spellInfo->totemCategory[i];
-        if (const TotemCategory::entry* totemTableEntry = TotemCategory::getRecord(spellInfo->totemCategory[i], true)) {
-            values["totemCategoryName"] = QString("%0").arg(totemTableEntry->name());
-        }
+        if (const TotemCategory::entry* totemTableEntry = TotemCategory::getRecord(spellInfo->totemCategory[i], true))
+            totemValues["totemCategoryName"] = QString("%0").arg(totemTableEntry->name());
         totemList.append(totemValues);
     }
     values["totem"] = totemList;
@@ -1296,7 +1298,9 @@ QVariantHash SpellInfo::getValues(quint32 id) const
         reagentValues["reagentIndex"] = i;
         reagentValues["reagentId"] = spellInfo->reagent[i];
         reagentValues["reagentCount"] = spellInfo->reagentCount[i];
-        // TODO: reagentName
+        auto nameItr = m_itemTemplates.find(spellInfo->reagent[i]);
+        if (nameItr != m_itemTemplates.end())
+            reagentValues["reagentName"] = nameItr->second.name;
         reagentList.append(reagentValues);
     }
     values["reagent"] = reagentList;

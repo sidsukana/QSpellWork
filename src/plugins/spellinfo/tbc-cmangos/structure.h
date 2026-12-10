@@ -719,6 +719,7 @@ namespace TotemCategory
         quint32     id;
         quint32     nameOffset;
         quint32     nameLocalizedOffset[15];
+        quint32     nameFlags;
         quint32     categoryType;
         quint32     categoryMask;
 

@@ -247,6 +247,8 @@ function toggleRegExp(event) {
 {{#procCooldown}}<li>ProcCategoryRecovery: {{procCooldown}} ms</li>{{/procCooldown}}
 {{#maxAffectedTargets}}<li>MaxAffectedTargets: {{maxAffectedTargets}}</li>{{/maxAffectedTargets}}
 {{#spellGroup}}<li>{{spellGroup}}</li>{{/spellGroup}}
+{{#totem}}{{#hasTotem}}<li>Totem ({{totemIndex}}): TotemId: {{totemId}} {{#totemName}}({{totemName}}) {{/totemName}}</li>{{/hasTotem}}{{/totem}}
+{{#reagent}}{{#hasReagent}}<li>Reagent ({{reagentIndex}}): {{reagentId}} {{#reagentName}}({{reagentName}}) {{/reagentName}}Count: {{reagentCount}} </li>{{/hasReagent}}{{/reagent}}
 {{#spellScript}}<li>{{spellScript}}</li>{{/spellScript}}
 </ul>
 </div>

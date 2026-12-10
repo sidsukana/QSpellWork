@@ -1249,6 +1249,35 @@ QVariantHash SpellInfo::getValues(quint32 id) const
 
     values["stackAmount"] = spellInfo->stackAmount;
 
+    QVariantList totemList;
+    for (quint8 i = 0; i < MAX_SPELL_TOTEMS; ++i)
+    {
+        QVariantHash totemValues;
+        totemValues["hasTotem"] = spellInfo->totem[i] != 0;
+        totemValues["totemIndex"] = i;
+        totemValues["totemId"] = spellInfo->totem[i];
+        auto nameItr = m_itemTemplates.find(spellInfo->totem[i]);
+        if (nameItr != m_itemTemplates.end())
+            totemValues["totemName"] = nameItr->second.name;
+        totemList.append(totemValues);
+    }
+    values["totem"] = totemList;
+
+    QVariantList reagentList;
+    for (quint8 i = 0; i < MAX_SPELL_REAGENTS; ++i)
+    {
+        QVariantHash reagentValues;
+        reagentValues["hasReagent"] = spellInfo->reagent[i] != 0 || spellInfo->reagentCount[i] != 0;
+        reagentValues["reagentIndex"] = i;
+        reagentValues["reagentId"] = spellInfo->reagent[i];
+        reagentValues["reagentCount"] = spellInfo->reagentCount[i];
+        auto nameItr = m_itemTemplates.find(spellInfo->reagent[i]);
+        if (nameItr != m_itemTemplates.end())
+            reagentValues["reagentName"] = nameItr->second.name;
+        reagentList.append(reagentValues);
+    }
+    values["reagent"] = reagentList;
+
     if (const SpellCastTimes::entry* castInfo = SpellCastTimes::getRecord(spellInfo->castingTimeIndex, true))
     {
         values["castTimeId"] = castInfo->id;
