@@ -221,3 +221,20 @@ const QString SpellIcon::entry::iconPath() const
 {
     return getDbc().getString(iconPathOffset);
 }
+
+// Talent.dbc
+DBCFile& TalentEntry::getDbc()
+{
+    static DBCFile dbc("Talent.dbc");
+    return dbc;
+}
+
+quint32 TalentEntry::getRecordCount()
+{
+    return getDbc().getRecordCount();
+}
+
+const TalentEntry::entry* TalentEntry::getRecord(quint32 id, bool realId)
+{
+    return (realId ? getDbc().getEntry<entry>(id) : getDbc().getRecord<entry>(id));
+}

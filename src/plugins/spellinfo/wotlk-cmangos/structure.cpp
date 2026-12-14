@@ -338,3 +338,20 @@ const QString TotemCategory::entry::name() const
 {
     return getDbc().getString(nameOffset);
 }
+
+// Talent.dbc
+DBCFile& TalentEntry::getDbc()
+{
+    static DBCFile dbc("Talent.dbc");
+    return dbc;
+}
+
+quint32 TalentEntry::getRecordCount()
+{
+    return getDbc().getRecordCount();
+}
+
+const TalentEntry::entry* TalentEntry::getRecord(quint32 id, bool realId)
+{
+    return (realId ? getDbc().getEntry<entry>(id) : getDbc().getRecord<entry>(id));
+}

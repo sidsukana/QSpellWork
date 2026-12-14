@@ -45,6 +45,7 @@ class SpellInfo : public QObject, SpellInfoInterface
         void loadSpellGroupFromQuery(QSqlQuery& query);
         void loadSpellGroupSpellFromQuery(QSqlQuery& query);
         void loadSpellScriptsFromQuery(QSqlQuery& query);
+        void loadSpellChainFromQuery(QSqlQuery& query);
 
     signals:
         void progressShow(int maximum);

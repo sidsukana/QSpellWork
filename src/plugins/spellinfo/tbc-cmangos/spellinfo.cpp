@@ -14,10 +14,14 @@ std::unordered_multimap<uint32_t, SpellScriptTarget::entry> m_spellScriptTargets
 std::unordered_multimap<uint32_t, SpellTargetPosition::entry> m_spellTargetPositions;
 std::unordered_multimap<uint32_t, SpellProcEvent::entry> m_spellProcEvents;
 std::unordered_multimap<uint32_t, SpellCone::entry> m_spellCones;
+std::unordered_multimap<uint32_t, SpellChain::entry> m_spellChains;
 std::unordered_multimap<uint32_t, SpellGroup::entry> m_spellGroups;
 std::unordered_multimap<uint32_t, SpellGroupSpell::entry> m_spellGroupSpells;
 std::unordered_multimap<uint32_t, SpellScripts::entry> m_spellScripts;
 std::unordered_map<uint32_t, ItemTemplate::entry> m_itemTemplates;
+
+std::unordered_map<uint32_t, uint32_t> m_firstInChain;
+std::unordered_multimap<uint32_t, const SkillLineAbility::entry*> m_skillLineAbilityMapBySpellId;
 
 bool SpellInfo::init()
 {
@@ -26,6 +30,14 @@ bool SpellInfo::init()
 
     if (!SkillLineAbility::getDbc().load())
         return false;
+
+    m_skillLineAbilityMapBySpellId.clear();
+    for (quint32 i = 0; i < SkillLineAbility::getRecordCount(); ++i)
+    {
+        if (const SkillLineAbility::entry* skillLineAbility = SkillLineAbility::getRecord(i))
+            if (skillLineAbility->id)
+                m_skillLineAbilityMapBySpellId.emplace(skillLineAbility->spellId, skillLineAbility);
+    }
 
     if (!SpellDuration::getDbc().load())
         return false;
@@ -52,6 +64,9 @@ bool SpellInfo::init()
         return false;
 
     if (!Spell::getDbc().load())
+        return false;
+
+    if (!TalentEntry::getDbc().load())
         return false;
 
     qDeleteAll(m_metaSpells);
@@ -98,6 +113,7 @@ QStringList SpellInfo::getModifiedSqlDataQueries()
         QStringLiteral("SELECT Id, Rule, Name FROM spell_group"),
         QStringLiteral("SELECT Id, SpellId FROM spell_group_spell"),
         QStringLiteral("SELECT Id, ScriptName FROM spell_scripts"),
+        QStringLiteral("SELECT spell_id, prev_spell, first_spell, `rank`, req_spell FROM spell_chain"),
     };
 }
 
@@ -154,6 +170,11 @@ void SpellInfo::setModifiedSqlDataResult(quint8 queryIndex, QSqlQuery& query)
         case 8: // spell_scripts
         {
             loadSpellScriptsFromQuery(query);
+            break;
+        }
+        case 9: // spell_chain
+        {
+            loadSpellChainFromQuery(query);
             break;
         }
     }
@@ -405,6 +426,195 @@ void SpellInfo::loadSpellScriptsFromQuery(QSqlQuery& query)
         script.id = query.value(0).toUInt();
         script.name = query.value(1).toString();
         m_spellScripts.emplace(script.id, script);
+    }
+}
+
+typedef std::unordered_map<uint32_t, uint32_t> AbilitySpellPrevMap;
+
+static constexpr uint32_t SKILL_INTERNAL = 769;
+
+static void loadSpellChainsAbilityHelper(AbilitySpellPrevMap const& prevRanks, uint32_t spellId, uint32_t prevId, uint32_t deep = 30)
+{
+    // spell already listed in chains store
+    if (m_spellChains.find(spellId) != m_spellChains.end())
+        return;
+
+    // prev rank listed in main chain table (can fill correct data directly)
+    auto prevChainItr = m_spellChains.find(prevId);
+    if (prevChainItr != m_spellChains.end())
+    {
+        SpellChain::entry node;
+        node.id = spellId;
+        node.prevSpell = prevId;
+        node.firstSpell = prevChainItr->second.firstSpell;
+        node.rank = prevChainItr->second.rank + 1;
+        node.reqSpell = 0;
+        m_spellChains.emplace(spellId, node);
+        return;
+    }
+
+    // prev spell not listed in prev ranks store, so it is first rank
+    auto prevItr = prevRanks.find(prevId);
+    if (prevItr == prevRanks.end())
+    {
+        SpellChain::entry prevNode;
+        prevNode.id = prevId;
+        prevNode.prevSpell = 0;
+        prevNode.firstSpell = prevId;
+        prevNode.rank = 1;
+        prevNode.reqSpell = 0;
+        m_spellChains.emplace(prevId, prevNode);
+
+        SpellChain::entry node;
+        node.id = spellId;
+        node.prevSpell = prevId;
+        node.firstSpell = prevId;
+        node.rank = 2;
+        node.reqSpell = 0;
+        m_spellChains.emplace(spellId, node);
+        return;
+    }
+
+    // infinite cycle in spell ability data
+    if (deep == 0)
+        return;
+
+    // prev rank listed, so process it first
+    loadSpellChainsAbilityHelper(prevRanks, prevId, prevItr->second, deep - 1);
+
+    // prev rank must be listed now
+    prevChainItr = m_spellChains.find(prevId);
+    if (prevChainItr == m_spellChains.end())
+        return;
+
+    SpellChain::entry node;
+    node.id = spellId;
+    node.prevSpell = prevId;
+    node.firstSpell = prevChainItr->second.firstSpell;
+    node.rank = prevChainItr->second.rank + 1;
+    node.reqSpell = 0;
+    m_spellChains.emplace(spellId, node);
+}
+
+void SpellInfo::loadSpellChainFromQuery(QSqlQuery& query)
+{
+    while (query.next())
+    {
+        SpellChain::entry chain;
+        chain.id = query.value(0).toUInt();
+        chain.prevSpell = query.value(1).toUInt();
+        chain.firstSpell = query.value(2).toUInt();
+        chain.rank = query.value(3).toUInt();
+        chain.reqSpell = query.value(4).toUInt();
+        m_spellChains.emplace(chain.id, chain);
+    }
+
+    for (quint32 i = 0; i < TalentEntry::getRecordCount(); ++i)
+    {
+        if (const TalentEntry::entry* talent = TalentEntry::getRecord(i))
+        {
+            // not add ranks for 1 ranks talents (if exist non ranks spells then it will included in table data)
+            if (!talent->RankID[1])
+                continue;
+
+            for (int j = 0; j < MAX_TALENT_RANK; ++j)
+            {
+                uint32_t spellId = talent->RankID[j];
+                if (!spellId)
+                    continue;
+
+                if (!Spell::getMetaRecord(spellId, true))
+                    continue;
+
+                // already listed by spell_chain table
+                if (m_spellChains.find(spellId) != m_spellChains.end())
+                    continue;
+
+                SpellChain::entry chain;
+                chain.id = spellId;
+                chain.prevSpell = (j > 0) ? talent->RankID[j - 1] : 0;
+                chain.firstSpell = talent->RankID[0];
+                chain.rank = j + 1;
+                chain.reqSpell = 0;
+
+                m_spellChains.emplace(spellId, chain);
+            }
+        }
+    }
+
+    // load known data from spell abilities
+    {
+        // we can calculate ranks only after full data generation
+        AbilitySpellPrevMap prevRanks;
+        for (auto& abilityItr : m_skillLineAbilityMapBySpellId)
+        {
+            uint32_t spellId = abilityItr.first;
+
+            // skip GM/test/internal spells. Its not have ranks anyway
+            if (abilityItr.second->skillId == SKILL_INTERNAL)
+                continue;
+
+            // some spells not exist and can be ignored (some outdated data)
+            if (!Spell::getMetaRecord(spellId, true))
+                continue;
+
+            // ignore spell without forwards (non ranked or missing info in skill abilities)
+            uint32_t forwardId = abilityItr.second->forwardSpellId;
+
+            // by some strange reason < 3.x clients not have forward spell for 2366
+            if (spellId == 2366)                            // Herb Gathering, Apprentice
+                forwardId = 2368;
+
+            if (!forwardId)
+                continue;
+
+            // some forward spells not exist and can be ignored (some outdated data)
+            if (!Spell::getMetaRecord(forwardId, true))
+                continue;
+
+            // some forward spells still exist but excluded from real use as ranks and not listed in skill abilities now
+            if (m_skillLineAbilityMapBySpellId.find(forwardId) == m_skillLineAbilityMapBySpellId.end())
+                continue;
+
+            // spell already listed in chains store
+            if (m_spellChains.find(forwardId) != m_spellChains.end())
+                continue;
+
+            // spell already listed in prev ranks store
+            if (prevRanks.find(forwardId) != prevRanks.end())
+                continue;
+
+            // prev rank listed in main chain table (can fill correct data directly)
+            auto prevChainItr = m_spellChains.find(spellId);
+            if (prevChainItr != m_spellChains.end())
+            {
+                SpellChain::entry node;
+                node.id = forwardId;
+                node.prevSpell = spellId;
+                node.firstSpell = prevChainItr->second.firstSpell;
+                node.rank = prevChainItr->second.rank + 1;
+                node.reqSpell = 0;
+                m_spellChains.emplace(forwardId, node);
+                continue;
+            }
+
+            // need temporary store for later rank calculation
+            prevRanks[forwardId] = spellId;
+        }
+
+        while (!prevRanks.empty())
+        {
+            uint32_t spellId = prevRanks.begin()->first;
+            uint32_t prevId = prevRanks.begin()->second;
+            prevRanks.erase(prevRanks.begin());
+
+            loadSpellChainsAbilityHelper(prevRanks, spellId, prevId);
+        }
+    }
+
+    for (auto& chainNode : m_spellChains)
+    {
+        m_firstInChain[chainNode.second.id] = chainNode.second.firstSpell;
     }
 }
 
@@ -1389,6 +1599,13 @@ QVariantHash SpellInfo::getValues(quint32 id) const
         values["procFlags"] = QString("0x" + QString("%0").arg(spellInfo->procFlags, 8, 16, QChar('0')).toUpper());
         values["procNames"] = splitMaskToList(spellInfo->procFlags, getEnums()["ProcFlags"]);
         auto spellProcItr = m_spellProcEvents.find(spellInfo->id);
+        if (spellProcItr == m_spellProcEvents.end())
+        {
+            auto firstItr = m_firstInChain.find(spellInfo->id);
+            if (firstItr != m_firstInChain.end())
+                spellProcItr = m_spellProcEvents.find(firstItr->second);
+        }
+
         if (spellProcItr != m_spellProcEvents.end())
         {
             SpellProcEvent::entry& spellProc = spellProcItr->second;

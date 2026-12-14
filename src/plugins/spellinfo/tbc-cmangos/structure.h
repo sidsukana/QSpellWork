@@ -628,6 +628,18 @@ namespace SpellCone
     };
 }
 
+namespace SpellChain
+{
+    struct entry
+    {
+        uint32_t id;
+        uint32_t prevSpell;
+        uint32_t firstSpell;
+        uint32_t rank;
+        uint32_t reqSpell;
+    };
+}
+
 namespace SpellGroup
 {
     struct entry
@@ -724,6 +736,36 @@ namespace TotemCategory
         quint32     categoryMask;
 
         const QString name() const;
+    };
+
+    DBCFile& getDbc();
+    quint32 getRecordCount();
+    const entry* getRecord(quint32 id, bool realId = false);
+}
+
+#define MAX_TALENT_RANK 5
+
+namespace TalentEntry
+{
+    struct entry
+    {
+        uint32_t    TalentID;                                     // 0        m_ID
+        uint32_t    TalentTab;                                    // 1        m_tabID (TalentTab.dbc)
+        uint32_t    Row;                                          // 2        m_tierID
+        uint32_t    Col;                                          // 3        m_columnIndex
+        uint32_t    RankID[MAX_TALENT_RANK];                      // 4-8      m_spellRank
+        uint32_t    Unk1;                                         // 9-12     part of prev field
+        uint32_t    Unk2;
+        uint32_t    Unk3;
+        uint32_t    Unk4;
+        uint32_t    DependsOn;                                    // 13       m_prereqTalent (Talent.dbc)
+        uint32_t    Unk5;                                         // 14-15    part of prev field
+        uint32_t    Unk6;
+        uint32_t    DependsOnRank;                                // 16       m_prereqRank
+        uint32_t    Unk7;                                         // 17-18    part of prev field
+        uint32_t    Unk8;
+        uint32_t    needAddInSpellBook;                           // 19       m_flags also need disable higest ranks on reset talent tree
+        uint32_t    DependsOnSpell;                               // 20       m_requiredSpellID req.spell
     };
 
     DBCFile& getDbc();
